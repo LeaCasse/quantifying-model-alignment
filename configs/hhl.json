@@ -1,0 +1,7 @@
+{
+  "case": "hhl",
+  "N_min_exp": 4,
+  "N_max_exp": 20,
+  "kappa": 10.0,
+  "epsilon": 0.01
+}
