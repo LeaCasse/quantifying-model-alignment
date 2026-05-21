@@ -1,7 +1,5 @@
 # Quantifying Model Alignment in Quantum Advantage Claims
 
-Minimal reproducible audit repo for the paper.
-
 ## Install
 
 ```bash
