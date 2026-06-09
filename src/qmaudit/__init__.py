@@ -1,3 +1,99 @@
-from .models import ComparisonModel, AuditResult
-from .costs import grover_costs, hhl_costs
-from .audit import robust_aligned_advantage, signed_penalty
+from .admissibility import AdmissibilityReport, AdmissibilityViolation, assess_admissibility
+from .alignment import (
+    AlignedModelPair,
+    EndToEndPolicy,
+    FullOutputPolicy,
+    MatchedAccessPolicy,
+    NativeQueryPolicy,
+)
+from .audit import (
+    BaselineSetScope,
+    ProblemSizeScope,
+    RAAResult,
+    RatioEvidence,
+    classify_global_raa_relation,
+    evaluate_raa_result,
+    infer_ratio_evidence,
+    aligned_advantage,
+    joint_penalty,
+    minimum_cost_ratio,
+    native_advantage,
+    robust_aligned_advantage,
+    signed_penalty,
+    survival_factor,
+    verify_advantage_factorization,
+    aligned_power_exponent,
+)
+from .costs import (
+    GroverCostParameters,
+    RecommendationCostParameters,
+    grover_amortization_threshold,
+    grover_bilateral_cost,
+    grover_bilateral_costs,
+    grover_dominant_exponents,
+    grover_native_query_costs,
+    recommendation_explicit_access_cost,
+    recommendation_structured_cost,
+    hhl_costs,
+)
+from .cost_registry import CostEvaluation, CostRegistry, EvidenceType, build_default_cost_registry
+from .fragility import FragilityProfile, conditional_penalty, plot_fragility_vs_size, signed_log_penalty
+from .enums import AccessType, OutputType, ResourceType
+from .io import ensure_output_tree
+from .models import AccuracySpec, ComparisonModel, PreprocessingSpec
+from .resources import ResourceVector, ScalarizationPolicy, pareto_dominates
+
+__all__ = [
+    "AccessType",
+    "BaselineSetScope",
+    "ProblemSizeScope",
+    "RAAResult",
+    "RatioEvidence",
+    "classify_global_raa_relation",
+    "evaluate_raa_result",
+    "infer_ratio_evidence",
+    "verify_advantage_factorization",
+    "signed_log_penalty",
+    "plot_fragility_vs_size",
+    "conditional_penalty",
+    "build_default_cost_registry",
+    "aligned_power_exponent",
+    "FragilityProfile",
+    "EvidenceType",
+    "CostRegistry",
+    "CostEvaluation",
+    "AccuracySpec",
+    "AdmissibilityReport",
+    "AdmissibilityViolation",
+    "AlignedModelPair",
+    "ComparisonModel",
+    "EndToEndPolicy",
+    "FullOutputPolicy",
+    "MatchedAccessPolicy",
+    "NativeQueryPolicy",
+    "OutputType",
+    "PreprocessingSpec",
+    "ResourceType",
+    "ResourceVector",
+    "ScalarizationPolicy",
+    "aligned_advantage",
+    "assess_admissibility",
+    "ensure_output_tree",
+    "GroverCostParameters",
+    "RecommendationCostParameters",
+    "grover_amortization_threshold",
+    "grover_bilateral_cost",
+    "grover_bilateral_costs",
+    "grover_dominant_exponents",
+    "grover_native_query_costs",
+    "recommendation_explicit_access_cost",
+    "recommendation_structured_cost",
+    "hhl_costs",
+    "joint_penalty",
+    "minimum_cost_ratio",
+    "native_advantage",
+    "pareto_dominates",
+    "robust_aligned_advantage",
+    "signed_penalty",
+    "survival_factor",
+]

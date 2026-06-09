@@ -1,0 +1,24 @@
+{
+  "scenario_id": "black_box_shared",
+  "description": "Native unit-cost shared black-box predicate.",
+  "quantum": {
+    "build_coefficient": 0.0,
+    "build_exponent": 0.0,
+    "evaluation_coefficient": 1.0,
+    "evaluation_exponent": 0.0,
+    "query_coefficient": 1.0,
+    "query_exponent": 0.5,
+    "readout_cost": 0.0,
+    "repetitions": 1
+  },
+  "classical": {
+    "build_coefficient": 0.0,
+    "build_exponent": 0.0,
+    "evaluation_coefficient": 1.0,
+    "evaluation_exponent": 0.0,
+    "query_coefficient": 1.0,
+    "query_exponent": 1.0,
+    "readout_cost": 0.0,
+    "repetitions": 1
+  }
+}

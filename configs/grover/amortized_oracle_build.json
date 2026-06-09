@@ -1,0 +1,24 @@
+{
+  "scenario_id": "amortized_oracle_build",
+  "description": "The same quantum-specific N^1.25 construction cost amortized over 256 searches.",
+  "quantum": {
+    "build_coefficient": 1.0,
+    "build_exponent": 1.25,
+    "evaluation_coefficient": 1.0,
+    "evaluation_exponent": 0.0,
+    "query_coefficient": 1.0,
+    "query_exponent": 0.5,
+    "readout_cost": 0.0,
+    "repetitions": 256
+  },
+  "classical": {
+    "build_coefficient": 0.0,
+    "build_exponent": 0.0,
+    "evaluation_coefficient": 1.0,
+    "evaluation_exponent": 0.0,
+    "query_coefficient": 1.0,
+    "query_exponent": 1.0,
+    "readout_cost": 0.0,
+    "repetitions": 256
+  }
+}

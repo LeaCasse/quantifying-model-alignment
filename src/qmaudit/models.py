@@ -1,45 +1,68 @@
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
-from typing import Callable, Dict, Mapping
+from types import MappingProxyType
+from typing import Mapping
 
-CostFn = Callable[[float], float]
+from .enums import AccessType, OutputType, ResourceType
+
+
+@dataclass(frozen=True)
+class AccuracySpec:
+    epsilon: float
+    delta: float
+
+    def __post_init__(self) -> None:
+        if not math.isfinite(self.epsilon) or self.epsilon <= 0:
+            raise ValueError("epsilon must be finite and strictly positive.")
+        if not math.isfinite(self.delta) or not 0 < self.delta < 1:
+            raise ValueError("delta must satisfy 0 < delta < 1.")
+
+
+@dataclass(frozen=True)
+class PreprocessingSpec:
+    build_cost_id: str | None = None
+    reusable: bool = False
+    amortization_count: int = 1
+
+    def __post_init__(self) -> None:
+        if self.amortization_count < 1:
+            raise ValueError("amortization_count must be at least one.")
+        if self.reusable and self.build_cost_id is None:
+            raise ValueError("Reusable preprocessing requires a build_cost_id.")
 
 
 @dataclass(frozen=True)
 class ComparisonModel:
-    """Explicit cost model for one side of an advantage claim."""
-
-    name: str
-    task: str
-    output: str
-    access: str
-    resources: tuple[str, ...]
-    cost: CostFn
+    model_id: str
+    claim_id: str
+    task_id: str
+    input_type: str
+    oracle_type: str | None
+    output_type: OutputType
+    access_type: AccessType
+    preprocessing: PreprocessingSpec
+    accuracy: AccuracySpec
+    resource_types: tuple[ResourceType, ...]
+    cost_model_id: str
     assumptions: tuple[str, ...] = ()
+    citations: tuple[str, ...] = ()
+    parameters: Mapping[str, float] = field(default_factory=dict)
 
-
-@dataclass(frozen=True)
-class AuditResult:
-    """Minimal serialisable audit result."""
-
-    case: str
-    quantum_model: str
-    classical_model: str
-    robust_status: str
-    dominant_penalty: str
-    penalties: Mapping[str, float] = field(default_factory=dict)
-    notes: str = ""
-
-    def to_row(self) -> Dict[str, str | float]:
-        row: Dict[str, str | float] = {
-            "case": self.case,
-            "quantum_model": self.quantum_model,
-            "classical_model": self.classical_model,
-            "robust_status": self.robust_status,
-            "dominant_penalty": self.dominant_penalty,
-            "notes": self.notes,
-        }
-        for key, value in self.penalties.items():
-            row[f"penalty_{key}"] = value
-        return row
+    def __post_init__(self) -> None:
+        for name in ("model_id", "claim_id", "task_id", "input_type", "cost_model_id"):
+            if not getattr(self, name).strip():
+                raise ValueError(f"{name} must not be empty.")
+        if not self.resource_types:
+            raise ValueError("At least one resource type must be declared.")
+        if len(set(self.resource_types)) != len(self.resource_types):
+            raise ValueError("resource_types must not contain duplicates.")
+        validated_parameters: dict[str, float] = {}
+        for key, value in self.parameters.items():
+            if not key:
+                raise ValueError("Parameter names must not be empty.")
+            if not math.isfinite(float(value)):
+                raise ValueError(f"Parameter '{key}' must be finite.")
+            validated_parameters[key] = float(value)
+        object.__setattr__(self, "parameters", MappingProxyType(validated_parameters))

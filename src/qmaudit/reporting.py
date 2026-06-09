@@ -26,13 +26,27 @@ def write_csv(path: str | Path, rows: Iterable[Mapping]) -> None:
         writer.writerows(rows)
 
 
+def _latex_escape(value: object) -> str:
+    replacements = {
+        "\\": r"\textbackslash{}",
+        "&": r"\&",
+        "%": r"\%",
+        "$": r"\$",
+        "#": r"\#",
+        "_": r"\_",
+        "{": r"\{",
+        "}": r"\}",
+    }
+    return "".join(replacements.get(character, character) for character in str(value))
+
+
 def write_latex_table(path: str | Path, rows: list[Mapping[str, str | float]], columns: list[str]) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = [r"\begin{tabular}{" + "l" * len(columns) + "}", r"\toprule"]
-    lines.append(" & ".join(columns) + r" \\")
+    lines.append(" & ".join(_latex_escape(col) for col in columns) + r" \\")
     lines.append(r"\midrule")
     for row in rows:
-        lines.append(" & ".join(str(row.get(col, "")) for col in columns) + r" \\")
+        lines.append(" & ".join(_latex_escape(row.get(col, "")) for col in columns) + r" \\")
     lines.extend([r"\bottomrule", r"\end{tabular}"])
     path.write_text("\n".join(lines), encoding="utf-8")

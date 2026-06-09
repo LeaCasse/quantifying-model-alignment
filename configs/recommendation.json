@@ -1,0 +1,32 @@
+{
+  "N_min_exp": 8,
+  "N_max_exp": 30,
+  "num_points": 180,
+  "rank_coefficient": 2.0,
+  "rank_exponent": 0.0,
+  "precision": 0.5,
+  "quantum": {
+    "run_coefficient": 1.0,
+    "log_power": 2.0,
+    "rank_power": 2.0,
+    "precision_power": 1.0,
+    "dimension_power": 0.0
+  },
+  "sample_query_classical": {
+    "run_coefficient": 1.0,
+    "log_power": 2.0,
+    "rank_power": 6.0,
+    "precision_power": 4.0,
+    "dimension_power": 0.0
+  },
+  "explicit_classical": {
+    "coefficient": 1.0,
+    "dimension_power": 1.0
+  },
+  "shared_build": {
+    "coefficient": 1.0,
+    "exponent": 1.0,
+    "log_power": 1.0,
+    "amortized_repetitions": 1048576
+  }
+}

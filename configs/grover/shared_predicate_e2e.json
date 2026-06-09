@@ -1,0 +1,24 @@
+{
+  "scenario_id": "shared_predicate_e2e",
+  "description": "Both procedures pay the same N^0.25 predicate-evaluation cost.",
+  "quantum": {
+    "build_coefficient": 0.0,
+    "build_exponent": 0.0,
+    "evaluation_coefficient": 1.0,
+    "evaluation_exponent": 0.25,
+    "query_coefficient": 1.0,
+    "query_exponent": 0.5,
+    "readout_cost": 0.0,
+    "repetitions": 1
+  },
+  "classical": {
+    "build_coefficient": 0.0,
+    "build_exponent": 0.0,
+    "evaluation_coefficient": 1.0,
+    "evaluation_exponent": 0.25,
+    "query_coefficient": 1.0,
+    "query_exponent": 1.0,
+    "readout_cost": 0.0,
+    "repetitions": 1
+  }
+}
