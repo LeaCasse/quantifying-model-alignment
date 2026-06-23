@@ -1,10 +1,15 @@
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
+PAPER_PATH = ROOT / "main.tex"
 
 
 def _paper() -> str:
-    return (ROOT / "main.tex").read_text(encoding="utf-8")
+    if not PAPER_PATH.is_file():
+        pytest.skip("main.tex is not present in this code-only archive; paper consistency tests activate once the LaTeX source is added.")
+    return PAPER_PATH.read_text(encoding="utf-8")
 
 
 def test_paper_uses_aligned_quantum_cost_in_raa_definition():
@@ -16,10 +21,21 @@ def test_paper_uses_aligned_quantum_cost_in_raa_definition():
 
 def test_paper_uses_only_selected_root_figures():
     text = _paper()
-    assert "figures/grover_phase_diagram.pdf" in text
-    assert "figures/global_fragility_heatmap.pdf" in text
+    selected = {
+        "figures/survival_audit_plot.png",
+        "figures/alignment_fragility_atlas.png",
+        "figures/grover_finite_vs_asymptotic.png",
+    }
+    for figure in selected:
+        assert figure in text
+    assert "figures/grover_phase_diagram" not in text
+    assert "figures/global_fragility_heatmap" not in text
     assert "outputs/figures/" not in text
     assert "outputs/tables/" not in text
+    assert "tables/hhl_output_task_audit.tex" in text
+    assert "tables/case_study_audit_summary.tex" in text
+    assert "tables/symbol_table.tex" in text
+    assert text.count(r"\begin{figure}") == 3
 
 
 def test_paper_keeps_required_section_structure():
@@ -77,4 +93,15 @@ def test_paper_has_balanced_core_environments():
 def test_paper_contains_no_obsolete_planning_language():
     text = _paper().lower()
     for phrase in ("planned output", "expected result", "should generate", "future work will implement"):
+        assert phrase not in text
+
+
+def test_paper_contains_no_overstrong_forbidden_claims():
+    text = _paper().lower()
+    forbidden = (
+        "hhl is refuted",
+        "recommendation has no quantum advantage",
+        "quantum advantage is certified"
+    )
+    for phrase in forbidden:
         assert phrase not in text

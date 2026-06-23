@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
+from .config_schema import build_config_causality_signature
+
 
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -49,12 +51,38 @@ def build_run_manifest(
         except importlib.metadata.PackageNotFoundError:
             continue
 
+    config_causality = build_config_causality_signature(root / "configs")
+    paper_figure_pairs = {}
+    for figure in sorted((root / "figures").glob("*.png")):
+        source = root / "outputs" / "figures" / figure.name
+        if source.is_file():
+            paper_figure_pairs[str(figure.relative_to(root))] = {
+                "source": str(source.relative_to(root)),
+                "hash_matches_source": _sha256(figure) == _sha256(source),
+            }
+
+    paper_table_pairs = {}
+    for table in sorted((root / "tables").glob("*.tex")):
+        source = root / "outputs" / "tables" / table.name
+        if source.is_file():
+            paper_table_pairs[str(table.relative_to(root))] = {
+                "source": str(source.relative_to(root)),
+                "hash_matches_source": _sha256(table) == _sha256(source),
+            }
+
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "python_version": sys.version.split()[0],
         "platform": platform.platform(),
         "git_commit": _git_commit(root),
         "package_versions": package_versions,
+        "config_causality": {
+            "status": config_causality["status"],
+            "probe_count": config_causality["probe_count"],
+            "signature_hash": config_causality["signature_hash"],
+        },
+        "paper_figure_sources": paper_figure_pairs,
+        "paper_table_sources": paper_table_pairs,
         "config_files": {
             str(path.relative_to(root)): _sha256(path)
             for path in configs

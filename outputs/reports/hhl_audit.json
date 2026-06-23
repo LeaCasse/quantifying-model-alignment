@@ -1,0 +1,52 @@
+{
+  "case": "hhl_task_aligned_audit",
+  "parameters": {
+    "state_precision": 0.01,
+    "output_precision": 0.05,
+    "failure_probability": 0.05,
+    "sparsity_coefficient": 4.0,
+    "sparsity_exponent": 0.0,
+    "kappa_coefficient": 1.0,
+    "kappa_exponent": 0.25,
+    "entries_coefficient": 1.0,
+    "entries_exponent": 0.5,
+    "rank_coefficient": 4.0,
+    "rank_exponent": 0.0
+  },
+  "state_output_note": "No classical baseline is declared admissible for exact quantum-state output.",
+  "validity_domain": {
+    "hhl_parameter_curves": "1 <= s(N) <= N, kappa(N) >= 1, and 1 <= k(N) <= N",
+    "conjugate_gradient": "sparse symmetric positive-definite matrix; relative A-norm error; exact-arithmetic convergence estimate",
+    "full_output_lower_bound": "N explicit output entries; state preparation and tomography excluded"
+  },
+  "summaries": [
+    {
+      "task": "observable",
+      "quantum_evidence": "stylized_proxy",
+      "baseline_ids": "cg_sparse_spd_upper_bound;low_rank_sq_scalar_proxy",
+      "minimizing_baseline_at_max_N": "cg_sparse_spd_upper_bound",
+      "raa_at_max_N": 2.3848238482384823e-05,
+      "rho_output_at_max_N": 7.990238185720363,
+      "survival_at_max_N": 0.00033875338753387534
+    },
+    {
+      "task": "k_entry",
+      "quantum_evidence": "stylized_proxy",
+      "baseline_ids": "cg_sparse_spd_upper_bound;low_rank_sq_k_entry_proxy",
+      "minimizing_baseline_at_max_N": "cg_sparse_spd_upper_bound",
+      "raa_at_max_N": 2.328929539295393e-08,
+      "rho_output_at_max_N": 14.921709991319815,
+      "survival_at_max_N": 3.3081385501355014e-07
+    },
+    {
+      "task": "full_vector",
+      "quantum_evidence": "lower_bound",
+      "baseline_ids": "dense_solver_proxy;cg_sparse_spd_upper_bound;low_rank_sq_full_proxy",
+      "minimizing_baseline_at_max_N": "cg_sparse_spd_upper_bound",
+      "raa_at_max_N": 44.0,
+      "rho_output_at_max_N": -6.437751649736401,
+      "survival_at_max_N": 625.0
+    }
+  ],
+  "evidence_policy": "The observable and k-entry quantum costs remain stylized because they multiply a proxy state-preparation cost. The full-output quantum quantity is now the rigorous output-size lower bound N only. CG uses a sufficient exact-arithmetic A-norm convergence iteration bound in the sparse SPD domain."
+}

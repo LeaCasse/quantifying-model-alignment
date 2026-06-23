@@ -11,10 +11,14 @@ from .enums import ResourceType
 class ResourceVector:
     query: float | None = None
     gate: float | None = None
+    gates_1q: float | None = None
+    gates_2q: float | None = None
     depth: float | None = None
-    memory: float | None = None
     shots: float | None = None
+    measurements: float | None = None
+    memory: float | None = None
     preprocessing: float | None = None
+    data_structure_build: float | None = None
     wall_time: float | None = None
 
     def __post_init__(self) -> None:

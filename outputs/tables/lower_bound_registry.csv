@@ -1,0 +1,5 @@
+bound_id,case_family,certification_use,expression,scope
+grover_classical_randomized_query_lower_bound,Grover,lower certificate for complete declared query model,Omega(N),unstructured black-box search
+grover_quantum_query_upper_lower_scaling,Grover,matched black-box query separation,Theta(sqrt(N)),unstructured black-box search
+explicit_full_vector_output_lower_bound,HHL/output,prevents state-output cost from being used for full classical output,Omega(N),return N classical entries
+explicit_k_entry_output_lower_bound,HHL/output,minimum output-size accounting for k-entry tasks,Omega(k),return k classical entries

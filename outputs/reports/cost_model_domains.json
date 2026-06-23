@@ -1,0 +1,34 @@
+{
+  "rows": [
+    {
+      "cost_model_id": "grover_search_cost",
+      "task_family": "Grover",
+      "evidence_type": "exact",
+      "constraints": "N>0; build_coefficient>=0; evaluation_coefficient>0; query_coefficient>0; repetitions>=1"
+    },
+    {
+      "cost_model_id": "hhl_state_proxy|hhl_observable_proxy|hhl_k_entry_proxy",
+      "task_family": "HHL",
+      "evidence_type": "stylized_proxy",
+      "constraints": "N>1; 1<=s(N)<=N; kappa(N)>=1; precisions>0; 0<delta<1"
+    },
+    {
+      "cost_model_id": "hhl_full_output_size_lower_bound",
+      "task_family": "HHL",
+      "evidence_type": "lower_bound",
+      "constraints": "N explicit classical output entries; no tomography equivalence assumed"
+    },
+    {
+      "cost_model_id": "cg_sparse_spd_upper_bound",
+      "task_family": "HHL",
+      "evidence_type": "upper_bound",
+      "constraints": "sparse SPD matrix; A-norm error; exact-arithmetic CG iteration bound"
+    },
+    {
+      "cost_model_id": "recommendation_structured_quantum|recommendation_structured_classical_sq",
+      "task_family": "Recommendation",
+      "evidence_type": "stylized_proxy",
+      "constraints": "D>1; 1<=rank(D)<=D; 0<epsilon<1; sample/query access declared"
+    }
+  ]
+}

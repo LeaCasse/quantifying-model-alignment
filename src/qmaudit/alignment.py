@@ -3,8 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Protocol
 
-from .enums import AccessType, OutputType, ResourceType
+from .enums import AccessType, AlignmentDimension, OracleType, OutputType, ResourceType
 from .models import ComparisonModel
+from .conversions import ConversionEdge, make_conversion_edge
 
 
 @dataclass(frozen=True)
@@ -15,6 +16,7 @@ class AlignedModelPair:
     classical_aligned: ComparisonModel
     policy_id: str
     aligned_dimensions: tuple[str, ...]
+    conversion_trace: tuple[ConversionEdge, ...] = ()
 
 
 class AlignmentPolicy(Protocol):
@@ -49,10 +51,24 @@ class MatchedAccessPolicy:
     policy_id: str = "matched_access"
 
     def align(self, quantum: ComparisonModel, classical: ComparisonModel) -> AlignedModelPair:
-        q = replace(quantum, access_type=self.target_access)
-        c = replace(classical, access_type=self.target_access)
+        target_oracle = OracleType.SAMPLE_QUERY_ORACLE if self.target_access is AccessType.SAMPLE_QUERY else None
+        q = replace(quantum, access_type=self.target_access, oracle_type=(target_oracle or quantum.oracle_type))
+        c = replace(classical, access_type=self.target_access, oracle_type=(target_oracle or classical.oracle_type))
         dimensions = () if (quantum.access_type == classical.access_type == self.target_access) else ("access",)
-        return AlignedModelPair(quantum, classical, q, c, self.policy_id, dimensions)
+        access_edges = tuple(
+            make_conversion_edge(AlignmentDimension.ACCESS, model.access_type.value, self.target_access.value)
+            for model in (quantum, classical)
+            if model.access_type != self.target_access
+        )
+        oracle_edges = ()
+        if target_oracle is not None:
+            oracle_edges = tuple(
+                make_conversion_edge(AlignmentDimension.ORACLE, model.oracle_type.value, target_oracle.value)
+                for model in (quantum, classical)
+                if model.oracle_type != target_oracle
+            )
+        edges = access_edges + oracle_edges
+        return AlignedModelPair(quantum, classical, q, c, self.policy_id, dimensions, edges)
 
 
 @dataclass(frozen=True)
@@ -74,7 +90,12 @@ class FullOutputPolicy:
             cost_model_id=(f"{classical.cost_model_id}+full_output" if c_changed else classical.cost_model_id),
         )
         dimensions = ("output",) if q_changed or c_changed else ()
-        return AlignedModelPair(quantum, classical, q, c, self.policy_id, dimensions)
+        edges = tuple(
+            make_conversion_edge(AlignmentDimension.OUTPUT, model.output_type.value, self.target_output.value)
+            for model in (quantum, classical)
+            if model.output_type != self.target_output
+        )
+        return AlignedModelPair(quantum, classical, q, c, self.policy_id, dimensions, edges)
 
 
 @dataclass(frozen=True)
@@ -94,4 +115,7 @@ class EndToEndPolicy:
             "resources",
             "preprocessing",
         )
-        return AlignedModelPair(quantum, classical, q, c, self.policy_id, dimensions)
+        edges = ()
+        if dimensions:
+            edges = (make_conversion_edge(AlignmentDimension.RESOURCES, "native_query", "end_to_end_resource"),)
+        return AlignedModelPair(quantum, classical, q, c, self.policy_id, dimensions, edges)

@@ -1,0 +1,9 @@
+claim_id,context,dominant_dimension,dominant_fragility
+grover:amortized_oracle_build,largest_configured_problem_size,preprocessing,4.859812404361672
+grover:asymmetric_oracle_build,largest_configured_problem_size,preprocessing,10.397238225511654
+grover:black_box_shared,largest_configured_problem_size,oracle,0.0
+grover:shared_predicate_e2e,largest_configured_problem_size,oracle,0.0
+hhl:observable,largest_configured_problem_size,output,7.990238185720363
+hhl:k_entry,largest_configured_problem_size,output,14.921709991319815
+hhl:full_vector,largest_configured_problem_size,output,-6.437751649736401
+recommendation:matched_sample_query,largest_configured_problem_size,access,7.060548847874595

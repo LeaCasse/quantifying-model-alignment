@@ -1,0 +1,84 @@
+- symbol: M
+  latex: M
+  meaning: comparison model
+  type: tuple
+- symbol: T
+  latex: T
+  meaning: task
+  type: model component
+- symbol: I
+  latex: I
+  meaning: input representation
+  type: model component
+- symbol: O
+  latex: O
+  meaning: oracle primitives
+  type: model component
+- symbol: Y
+  latex: Y
+  meaning: output requirement
+  type: model component
+- symbol: A
+  latex: A
+  meaning: access topology
+  type: model component
+- symbol: P
+  latex: P
+  meaning: preprocessing convention
+  type: model component
+- symbol: R
+  latex: R
+  meaning: resource accounting
+  type: model component
+- symbol: epsilon
+  latex: \varepsilon
+  meaning: accuracy tolerance
+  type: scalar
+- symbol: delta
+  latex: \delta
+  meaning: failure probability
+  type: scalar
+- symbol: A_Pi
+  latex: \mathfrak{A}_{\Pi}
+  meaning: policy-indexed alignment operator
+  type: operator
+- symbol: Delta_Q
+  latex: \Delta_Q^\Pi
+  meaning: quantum joint alignment penalty
+  type: ratio
+- symbol: Delta_C
+  latex: \Delta_C^\Pi
+  meaning: classical joint alignment penalty
+  type: ratio
+- symbol: rho
+  latex: \rho_{k|S}
+  meaning: signed conditional fragility
+  type: log-ratio
+- symbol: Adv_native
+  latex: \mathrm{Adv}_{\mathrm{native}}
+  meaning: native quantum/classical advantage ratio
+  type: ratio
+- symbol: Adv_Pi
+  latex: \mathrm{Adv}_{\Pi}
+  meaning: aligned pairwise advantage ratio
+  type: ratio
+- symbol: RAA_Pi
+  latex: \mathrm{RAA}_{\Pi}
+  meaning: global robust aligned advantage
+  type: infimum
+- symbol: RAAhat_Pi
+  latex: \widehat{\mathrm{RAA}}_{\Pi}
+  meaning: declared-set robust aligned advantage
+  type: finite minimum
+- symbol: Surv_Pi
+  latex: \mathrm{Surv}_{\Pi}
+  meaning: survival factor
+  type: ratio
+- symbol: L_Pi
+  latex: L_{\Pi}
+  meaning: lower certificate bound
+  type: bound
+- symbol: U_Pi
+  latex: U_{\Pi}
+  meaning: declared-set upper bound
+  type: bound

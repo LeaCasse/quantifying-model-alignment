@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
 from typing import Callable, Mapping
 
 import numpy as np
 
+from .enums import EvidenceType
 from .models import ComparisonModel
+from .domains import validate_cost_domain
 from .costs import (
     GroverCostParameters,
     HHLCostParameters,
@@ -23,14 +24,6 @@ from .costs import (
     recommendation_structured_cost,
     recommendation_explicit_access_cost,
 )
-
-
-class EvidenceType(str, Enum):
-    EXACT = "exact"
-    UPPER_BOUND = "upper_bound"
-    LOWER_BOUND = "lower_bound"
-    STYLIZED_PROXY = "stylized_proxy"
-    EMPIRICAL = "empirical"
 
 
 @dataclass(frozen=True)
@@ -73,6 +66,7 @@ class CostRegistry:
         sizes = np.asarray(problem_sizes, dtype=float)
         if sizes.size == 0 or not np.all(np.isfinite(sizes)) or np.any(sizes <= 0):
             raise ValueError("problem_sizes must be finite and strictly positive.")
+        validate_cost_domain(model)
         try:
             evaluator = self._evaluators[model.cost_model_id]
         except KeyError as error:

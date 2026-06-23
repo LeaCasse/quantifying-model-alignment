@@ -2,32 +2,11 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from enum import Enum
 from typing import Mapping, Sequence
 
 import numpy as np
 
-
-
-class RatioEvidence(str, Enum):
-    EXACT = "exact"
-    UPPER_BOUND = "upper_bound"
-    LOWER_BOUND = "lower_bound"
-    STYLIZED_ESTIMATE = "stylized_estimate"
-    EMPIRICAL_ESTIMATE = "empirical_estimate"
-    INDETERMINATE = "indeterminate"
-    UNDEFINED = "undefined"
-
-
-class BaselineSetScope(str, Enum):
-    COMPLETE_UNDER_DECLARED_MODEL = "complete_under_declared_model"
-    DECLARED_SUBSET = "declared_subset"
-    EMPTY = "empty"
-
-
-class ProblemSizeScope(str, Enum):
-    ANALYTIC = "analytic"
-    FINITE_GRID = "finite_grid"
+from .enums import BaselineSetScope, ProblemSizeScope, RatioEvidence
 
 
 @dataclass(frozen=True)

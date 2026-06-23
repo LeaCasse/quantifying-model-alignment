@@ -1,0 +1,7 @@
+assumptions,conversion_id,cost_transform_id,dimension,error_transform,evidence_type,source_value,target_value
+Observable estimation requires an explicit precision/failure budget.,output:quantum_state->classical_scalar,bounded_observable_estimation,output,identity_or_declared,upper_bound,quantum_state,classical_scalar
+At least the explicit output size must be paid; tomography is not assumed equivalent.,output:quantum_state->classical_vector,quantum_state_to_full_classical_vector_lower_bound,output,identity_or_declared,lower_bound,quantum_state,classical_vector
+Sample/query construction cost must be declared and amortized separately.,access:explicit->sample_query,build_sample_query_structure,access,identity_or_declared,stylized_proxy,explicit,sample_query
+Predicate-to-oracle conversion requires reversible implementation accounting.,oracle:boolean_predicate->reversible_predicate,reversible_or_phase_oracle_conversion,oracle,identity_or_declared,upper_bound,boolean_predicate,reversible_predicate
+Predicate-to-oracle conversion requires reversible implementation accounting.,oracle:reversible_predicate->phase_oracle,reversible_or_phase_oracle_conversion,oracle,identity_or_declared,upper_bound,reversible_predicate,phase_oracle
+Resource vectors are embedded with declared zero/absent dimensions only when explicit.,resources:native_query->end_to_end_resource,resource_vector_embedding,resources,identity_or_declared,exact,native_query,end_to_end_resource

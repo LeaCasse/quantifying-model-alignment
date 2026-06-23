@@ -26,11 +26,12 @@ def test_global_audit_matrix_is_generated_from_case_outputs():
     report_path = ROOT / "outputs" / "reports" / "audit_matrix.json"
     payload = json.loads(report_path.read_text(encoding="utf-8"))
     rows = payload["rows"]
-    assert len(rows) == 9
+    assert len(rows) == 10
     by_id = {row["claim_id"]: row for row in rows}
 
     assert by_id["hhl:state_output"]["admissible"] is False
     assert by_id["recommendation:matched_sample_query"]["admissible"] is True
+    assert by_id["recommendation:theorem_class_access"]["claim_status"] == "THEOREM_CLASS"
     assert by_id["grover:black_box_shared"]["scaling_status"] == "quantum_advantage"
     assert by_id["grover:asymmetric_oracle_build"]["scaling_status"] == "classical_advantage"
     assert by_id["recommendation:matched_sample_query"]["scaling_status"] == "ratio_constant_in_dimension"

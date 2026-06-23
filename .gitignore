@@ -2,8 +2,16 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+.DS_Store
+
+# Generated artifacts
 outputs/*
 !outputs/.gitkeep
+!outputs/figures/
 !outputs/figures/.gitkeep
+!outputs/tables/
 !outputs/tables/.gitkeep
+!outputs/reports/
 !outputs/reports/.gitkeep
+!outputs/manifests/
+!outputs/manifests/.gitkeep

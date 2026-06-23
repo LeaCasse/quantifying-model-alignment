@@ -1,0 +1,94 @@
+{
+  "rows": [
+    {
+      "claim_id": "grover:amortized_oracle_build",
+      "ratio_lower_bound": 7.937984496124031,
+      "ratio_upper_bound": 7.937984496124031,
+      "ratio_point_estimate": 7.937984496124031,
+      "ratio_evidence": "exact",
+      "claim_status": "MODEL_EXACT_DECLARED_SET",
+      "certification_direction": "quantum_certified"
+    },
+    {
+      "claim_id": "grover:asymmetric_oracle_build",
+      "ratio_lower_bound": 0.031249046354786536,
+      "ratio_upper_bound": 0.031249046354786536,
+      "ratio_point_estimate": 0.031249046354786536,
+      "ratio_evidence": "exact",
+      "claim_status": "MODEL_EXACT_DECLARED_SET",
+      "certification_direction": "classical_certified"
+    },
+    {
+      "claim_id": "grover:black_box_shared",
+      "ratio_lower_bound": 1024.0,
+      "ratio_upper_bound": 1024.0,
+      "ratio_point_estimate": 1024.0,
+      "ratio_evidence": "exact",
+      "claim_status": "CERTIFIED_EXACT",
+      "certification_direction": "quantum_certified"
+    },
+    {
+      "claim_id": "grover:shared_predicate_e2e",
+      "ratio_lower_bound": 1024.0,
+      "ratio_upper_bound": 1024.0,
+      "ratio_point_estimate": 1024.0,
+      "ratio_evidence": "exact",
+      "claim_status": "MODEL_EXACT_DECLARED_SET",
+      "certification_direction": "quantum_certified"
+    },
+    {
+      "claim_id": "hhl:state_output",
+      "ratio_lower_bound": "",
+      "ratio_upper_bound": "",
+      "ratio_point_estimate": "",
+      "ratio_evidence": "undefined",
+      "claim_status": "UNDEFINED",
+      "certification_direction": "undefined"
+    },
+    {
+      "claim_id": "hhl:observable",
+      "ratio_lower_bound": "",
+      "ratio_upper_bound": "",
+      "ratio_point_estimate": 2.3848238482384823e-05,
+      "ratio_evidence": "stylized_estimate",
+      "claim_status": "STYLIZED_SCENARIO",
+      "certification_direction": "declared_scenario_only"
+    },
+    {
+      "claim_id": "hhl:k_entry",
+      "ratio_lower_bound": "",
+      "ratio_upper_bound": "",
+      "ratio_point_estimate": 2.328929539295393e-08,
+      "ratio_evidence": "stylized_estimate",
+      "claim_status": "STYLIZED_SCENARIO",
+      "certification_direction": "declared_scenario_only"
+    },
+    {
+      "claim_id": "hhl:full_vector",
+      "ratio_lower_bound": "",
+      "ratio_upper_bound": 44.0,
+      "ratio_point_estimate": "",
+      "ratio_evidence": "upper_bound",
+      "claim_status": "INDETERMINATE",
+      "certification_direction": "inconclusive"
+    },
+    {
+      "claim_id": "recommendation:theorem_class_access",
+      "ratio_lower_bound": "",
+      "ratio_upper_bound": "",
+      "ratio_point_estimate": "",
+      "ratio_evidence": "undefined",
+      "claim_status": "THEOREM_CLASS",
+      "certification_direction": "undefined"
+    },
+    {
+      "claim_id": "recommendation:matched_sample_query",
+      "ratio_lower_bound": "",
+      "ratio_upper_bound": "",
+      "ratio_point_estimate": 128.0,
+      "ratio_evidence": "stylized_estimate",
+      "claim_status": "STYLIZED_SCENARIO",
+      "certification_direction": "declared_scenario_only"
+    }
+  ]
+}

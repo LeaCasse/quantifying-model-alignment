@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import Mapping
 
-from .enums import AccessType, OutputType, ResourceType
+from .enums import AccessType, InputType, OracleType, OutputType, ResourceType
 
 
 @dataclass(frozen=True)
@@ -38,22 +38,28 @@ class ComparisonModel:
     model_id: str
     claim_id: str
     task_id: str
-    input_type: str
-    oracle_type: str | None
-    output_type: OutputType
-    access_type: AccessType
+    input_type: InputType | str
+    oracle_type: OracleType | str | None
+    output_type: OutputType | str
+    access_type: AccessType | str
     preprocessing: PreprocessingSpec
     accuracy: AccuracySpec
-    resource_types: tuple[ResourceType, ...]
+    resource_types: tuple[ResourceType | str, ...]
     cost_model_id: str
     assumptions: tuple[str, ...] = ()
     citations: tuple[str, ...] = ()
     parameters: Mapping[str, float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        for name in ("model_id", "claim_id", "task_id", "input_type", "cost_model_id"):
-            if not getattr(self, name).strip():
+        for name in ("model_id", "claim_id", "task_id", "cost_model_id"):
+            if not str(getattr(self, name)).strip():
                 raise ValueError(f"{name} must not be empty.")
+        object.__setattr__(self, "input_type", InputType.coerce(self.input_type))
+        oracle = OracleType.NONE if self.oracle_type is None else OracleType.coerce(self.oracle_type)
+        object.__setattr__(self, "oracle_type", oracle)
+        object.__setattr__(self, "output_type", OutputType.coerce(self.output_type))
+        object.__setattr__(self, "access_type", AccessType.coerce(self.access_type))
+        object.__setattr__(self, "resource_types", tuple(ResourceType.coerce(r) for r in self.resource_types))
         if not self.resource_types:
             raise ValueError("At least one resource type must be declared.")
         if len(set(self.resource_types)) != len(self.resource_types):
