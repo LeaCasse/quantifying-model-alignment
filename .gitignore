@@ -1,17 +1,21 @@
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 .pytest_cache/
+.ruff_cache/
+.idea/
+.ipynb_checkpoints/
 .DS_Store
 
-# Generated artifacts
-outputs/*
-!outputs/.gitkeep
-!outputs/figures/
-!outputs/figures/.gitkeep
-!outputs/tables/
-!outputs/tables/.gitkeep
-!outputs/reports/
-!outputs/reports/.gitkeep
-!outputs/manifests/
-!outputs/manifests/.gitkeep
+outputs/
+paper/
+experiments/*/results/*.png
+experiments/*/results/*.pdf
+experiments/*/results/*.qpy
+experiments/matched_pricing/results/compiled_*.json
+experiments/matched_pricing/results/circuit_block_resources.csv
+experiments/matched_pricing/results/simulated_qae.csv
+experiments/matched_pricing/results/execution_schedule*.json
+
+results/*/cache/

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/hhl.schema.json",
+  "title": "HHL audit configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "N_min_exp", "N_max_exp", "num_points", "state_precision", "output_precision", "failure_probability", "sparsity_coefficient", "sparsity_exponent", "default_kappa_exponent", "entries_coefficient", "entries_exponent", "rank_coefficient", "rank_exponent"],
+  "properties": {
+    "$schema": {"const": "../schemas/v1/hhl.schema.json"},
+    "schema_version": {"const": "1.0.0"},
+    "N_min_exp": {"type": "integer", "minimum": 1},
+    "N_max_exp": {"type": "integer", "minimum": 2},
+    "num_points": {"type": "integer", "minimum": 3},
+    "state_precision": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "output_precision": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "failure_probability": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+    "sparsity_coefficient": {"type": "number", "minimum": 1},
+    "sparsity_exponent": {"type": "number", "minimum": 0},
+    "default_kappa_exponent": {"type": "number", "minimum": 0},
+    "entries_coefficient": {"type": "number", "exclusiveMinimum": 0},
+    "entries_exponent": {"type": "number", "minimum": 0, "maximum": 1},
+    "rank_coefficient": {"type": "number", "exclusiveMinimum": 0},
+    "rank_exponent": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

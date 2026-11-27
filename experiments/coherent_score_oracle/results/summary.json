@@ -1,0 +1,87 @@
+{
+  "scope": "Ideal per-address Qiskit simulation. Exact phase-word action with reciprocal workspace reconstruction. Separately validated indexed QRU and compiled table. No compilation of the complete indexed QAE circuit or its rounding rotations.",
+  "indexed_qru_preparation": {
+    "qubits": 4,
+    "logical_depth": 24,
+    "logical_size": 24,
+    "compiled_depth": 188,
+    "compiled_cx": 24,
+    "compiled_size": 188
+  },
+  "explicit_score_table_oracle": {
+    "classical_score_evaluations": 8,
+    "qubits": 3,
+    "logical_depth": 1,
+    "logical_size": 1,
+    "compiled_depth": 12,
+    "compiled_cx": 6,
+    "compiled_size": 13
+  },
+  "inputs": [
+    -2.5,
+    -1.7857142857142856,
+    -1.0714285714285714,
+    -0.3571428571428572,
+    0.3571428571428572,
+    1.0714285714285716,
+    1.7857142857142856,
+    2.5
+  ],
+  "scores": [
+    0.7294484994704437,
+    -0.47377902067873023,
+    -0.6645888705031119,
+    0.09851816374657105,
+    -0.11621073364427952,
+    -0.9278479891581063,
+    -0.4989612858454049,
+    0.6748407341247993
+  ],
+  "axis": [
+    0.9710882918387574,
+    -0.21527076733091646,
+    0.10317958221684499
+  ],
+  "ideal_mixer_distribution": [
+    0.33278050652548263,
+    0.036622334986115015,
+    0.015049261700609353,
+    0.1539769918897165,
+    0.1115770382154138,
+    0.004270439452281168,
+    0.044234740683041875,
+    0.3014886865473394
+  ],
+  "address_dephased_distribution": [
+    0.12499999999999997,
+    0.12499999999999997,
+    0.12499999999999997,
+    0.12499999999999997,
+    0.12499999999999997,
+    0.12499999999999994,
+    0.12499999999999997,
+    0.12499999999999994
+  ],
+  "ideal_mixer_mean_score": 0.39501996114020915,
+  "dephased_mixer_mean_score": -0.14732256281097733,
+  "address_dephasing_pair_probe_half_diamond_lower": 0.5,
+  "address_dephasing_mixer_total_variation_from_ideal": 0.4132461849625386,
+  "config": {
+    "address_bits": 3,
+    "qru_depth": 4,
+    "qru_seed": 7,
+    "x_min": -2.5,
+    "x_max": 2.5,
+    "phase_bits": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gamma": 1.0,
+    "beta": 0.35,
+    "gauge_scale": 0.8
+  }
+}

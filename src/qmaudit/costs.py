@@ -29,7 +29,9 @@ class GroverCostParameters:
         if not all(np.isfinite(value) for value in numeric):
             raise ValueError("Grover cost parameters must be finite.")
         if self.build_coefficient < 0 or self.evaluation_coefficient <= 0:
-            raise ValueError("Build coefficient must be non-negative and evaluation coefficient positive.")
+            raise ValueError(
+                "Build coefficient must be non-negative and evaluation coefficient positive."
+            )
         if self.query_coefficient <= 0 or self.readout_cost < 0:
             raise ValueError("Query coefficient must be positive and readout cost non-negative.")
         if self.repetitions < 1:
@@ -38,6 +40,23 @@ class GroverCostParameters:
 
 def grover_bilateral_cost(N: np.ndarray, parameters: GroverCostParameters) -> np.ndarray:
     """Evaluate B(N)/K + q(N)E(N) + R for one side of search."""
+    build, evaluations = _grover_cost_components(N, parameters)
+    return build / parameters.repetitions + evaluations + parameters.readout_cost
+
+
+def grover_workload_cost(
+    N: np.ndarray, parameters: GroverCostParameters, *, solves: int, builds: int
+) -> np.ndarray:
+    """Total cost when a trace requires separate counts of solves and builds."""
+    if type(solves) is not int or type(builds) is not int or not 1 <= builds <= solves:
+        raise ValueError("Expected integer counts with 1 <= builds <= solves.")
+    build, evaluations = _grover_cost_components(N, parameters)
+    return builds * build + solves * (evaluations + parameters.readout_cost)
+
+
+def _grover_cost_components(
+    N: np.ndarray, parameters: GroverCostParameters
+) -> tuple[np.ndarray, np.ndarray]:
     sizes = np.asarray(N, dtype=float)
     if sizes.size == 0 or not np.all(np.isfinite(sizes)) or np.any(sizes <= 0):
         raise ValueError("N must contain finite, strictly positive values.")
@@ -48,7 +67,7 @@ def grover_bilateral_cost(N: np.ndarray, parameters: GroverCostParameters) -> np
         * parameters.evaluation_coefficient
         * np.power(sizes, parameters.evaluation_exponent)
     )
-    return build / parameters.repetitions + evaluations + parameters.readout_cost
+    return build, evaluations
 
 
 def grover_native_query_costs(N: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -79,6 +98,104 @@ def grover_dominant_exponents(
     gamma_q = max(beta_q, 0.5 + alpha_q)
     gamma_c = max(beta_c, 1.0 + alpha_c)
     return gamma_q, gamma_c
+
+
+def grover_exponent_regime(
+    gamma_q: float,
+    gamma_c: float,
+    *,
+    tolerance: float = 1e-12,
+) -> str:
+    """Classify the bilateral asymptotic gap Gamma = gamma_C - gamma_Q.
+
+    The ``super_grover_end_to_end_gap`` label is deliberately not described as
+    a super-quadratic Grover speedup: any gap above one half must come from
+    additional asymmetric access, construction, evaluation, or baseline costs.
+    """
+    if not np.isfinite(gamma_q) or not np.isfinite(gamma_c):
+        raise ValueError("Dominant exponents must be finite.")
+    if tolerance < 0 or not np.isfinite(tolerance):
+        raise ValueError("tolerance must be finite and non-negative.")
+
+    gap = gamma_c - gamma_q
+    if gap < -tolerance:
+        return "classical_advantage"
+    if abs(gap) <= tolerance:
+        return "coefficient_dependent"
+    if gap < 0.5 - tolerance:
+        return "attenuated_quantum_advantage"
+    if abs(gap - 0.5) <= tolerance:
+        return "grover_quadratic_preserved"
+    return "super_grover_end_to_end_gap"
+
+
+def grover_advantage_ratio(
+    N: np.ndarray,
+    quantum: GroverCostParameters,
+    classical: GroverCostParameters,
+) -> np.ndarray:
+    """Return aligned classical cost divided by aligned quantum cost."""
+    quantum_cost, classical_cost = grover_bilateral_costs(N, quantum, classical)
+    return classical_cost / quantum_cost
+
+
+def grover_advantage_crossings(
+    quantum: GroverCostParameters,
+    classical: GroverCostParameters,
+    *,
+    log2_min: float = 0.0,
+    log2_max: float = 48.0,
+    scan_points: int = 4097,
+    bisection_steps: int = 80,
+) -> np.ndarray:
+    """Locate finite-size crossings where aligned classical/quantum cost is one.
+
+    Crossings are found in log2(N) coordinates and refined by bisection. The
+    method is deterministic and requires no SciPy dependency. Tangential roots
+    without a sign change are outside its intended use.
+    """
+    if not np.isfinite(log2_min) or not np.isfinite(log2_max) or log2_max <= log2_min:
+        raise ValueError("Require finite log2_min < log2_max.")
+    if scan_points < 3 or bisection_steps < 1:
+        raise ValueError("scan_points must be at least 3 and bisection_steps positive.")
+
+    grid = np.linspace(log2_min, log2_max, scan_points)
+    sizes = np.exp2(grid)
+    log_ratio = np.log(grover_advantage_ratio(sizes, quantum, classical))
+    roots: list[float] = []
+
+    if np.all(np.isclose(log_ratio, 0.0, atol=1e-14, rtol=0.0)):
+        return np.array([], dtype=float)
+
+    exact = np.flatnonzero(np.isclose(log_ratio, 0.0, atol=1e-14, rtol=0.0))
+    roots.extend(float(sizes[index]) for index in exact)
+
+    for index in np.flatnonzero(log_ratio[:-1] * log_ratio[1:] < 0.0):
+        left = float(grid[index])
+        right = float(grid[index + 1])
+        left_value = float(log_ratio[index])
+        for _ in range(bisection_steps):
+            middle = 0.5 * (left + right)
+            middle_size = np.array([2.0**middle])
+            middle_value = float(np.log(grover_advantage_ratio(middle_size, quantum, classical)[0]))
+            if middle_value == 0.0:
+                left = right = middle
+                break
+            if left_value * middle_value <= 0.0:
+                right = middle
+            else:
+                left = middle
+                left_value = middle_value
+        roots.append(2.0 ** (0.5 * (left + right)))
+
+    if not roots:
+        return np.array([], dtype=float)
+    roots = sorted(roots)
+    unique = [roots[0]]
+    for root in roots[1:]:
+        if not np.isclose(root, unique[-1], rtol=1e-10, atol=0.0):
+            unique.append(root)
+    return np.asarray(unique, dtype=float)
 
 
 def grover_amortization_threshold(
@@ -266,37 +383,10 @@ def low_rank_sample_query_proxy(
     _, kappa, _ = hhl_parameter_curves(sizes, parameters)
     rank = rank_coefficient * np.power(sizes, rank_exponent)
     multiplier = np.asarray(output_multiplier, dtype=float)
-    values = (
-        np.log2(sizes) ** 2
-        * rank**2
-        * kappa**4
-        / parameters.output_precision**2
-        * multiplier
-    )
+    values = np.log2(sizes) ** 2 * rank**2 * kappa**4 / parameters.output_precision**2 * multiplier
     if not np.all(np.isfinite(values)) or np.any(values <= 0):
         raise ValueError("Low-rank proxy produced invalid values.")
     return values
-
-# Backward-compatible wrappers retained for the legacy proxy tests.
-def hhl_costs(
-    N: np.ndarray,
-    kappa: float = 10.0,
-    epsilon: float = 1e-2,
-    full_readout: bool = False,
-) -> tuple[np.ndarray, np.ndarray]:
-    parameters = HHLCostParameters(kappa_coefficient=kappa, state_precision=epsilon)
-    quantum = (
-        hhl_state_preparation_proxy(N, parameters) + _positive_sizes(N)
-        if full_readout
-        else hhl_state_preparation_proxy(N, parameters)
-    )
-    return quantum, dense_direct_solver_proxy(N)
-
-
-def hhl_output_penalty(N: np.ndarray, kappa: float = 10.0, epsilon: float = 1e-2) -> np.ndarray:
-    q_state, _ = hhl_costs(N, kappa=kappa, epsilon=epsilon, full_readout=False)
-    q_full, _ = hhl_costs(N, kappa=kappa, epsilon=epsilon, full_readout=True)
-    return q_full / q_state
 
 
 @dataclass(frozen=True)
@@ -304,10 +394,17 @@ class RecommendationCostParameters:
     rank_coefficient: float = 2.0
     rank_exponent: float = 0.0
     precision: float = 0.5
+    precision_exponent: float = 0.0
+    kappa_coefficient: float = 1.0
+    kappa_exponent: float = 0.0
+    norm_ratio_coefficient: float = 1.0
+    norm_ratio_exponent: float = 0.0
     run_coefficient: float = 1.0
     log_power: float = 2.0
     rank_power: float = 2.0
     precision_power: float = 1.0
+    kappa_power: float = 0.0
+    norm_ratio_power: float = 0.0
     dimension_power: float = 0.0
     build_coefficient: float = 0.0
     build_exponent: float = 1.0
@@ -319,10 +416,17 @@ class RecommendationCostParameters:
             self.rank_coefficient,
             self.rank_exponent,
             self.precision,
+            self.precision_exponent,
+            self.kappa_coefficient,
+            self.kappa_exponent,
+            self.norm_ratio_coefficient,
+            self.norm_ratio_exponent,
             self.run_coefficient,
             self.log_power,
             self.rank_power,
             self.precision_power,
+            self.kappa_power,
+            self.norm_ratio_power,
             self.dimension_power,
             self.build_coefficient,
             self.build_exponent,
@@ -330,10 +434,29 @@ class RecommendationCostParameters:
         )
         if not all(np.isfinite(value) for value in numeric):
             raise ValueError("Recommendation cost parameters must be finite.")
-        if self.rank_coefficient <= 0 or self.precision <= 0 or self.run_coefficient <= 0:
-            raise ValueError("Rank coefficient, precision, and run coefficient must be positive.")
+        if (
+            self.rank_coefficient <= 0
+            or self.precision <= 0
+            or self.kappa_coefficient < 1
+            or self.norm_ratio_coefficient < 1
+            or self.run_coefficient <= 0
+        ):
+            raise ValueError(
+                "Rank, run coefficient and precision must be positive; kappa and norm ratio must be at least one."
+            )
         if self.precision >= 1:
             raise ValueError("Recommendation precision must satisfy 0 < epsilon < 1.")
+        if (
+            min(
+                self.precision_exponent,
+                self.kappa_exponent,
+                self.norm_ratio_exponent,
+                self.kappa_power,
+                self.norm_ratio_power,
+            )
+            < 0
+        ):
+            raise ValueError("Recommendation dependency exponents and powers must be non-negative.")
         if self.build_coefficient < 0:
             raise ValueError("build_coefficient must be non-negative.")
         if self.repetitions < 1:
@@ -358,8 +481,8 @@ def recommendation_structured_cost(
     """Declared structured-access runtime plus amortized data-structure construction.
 
     The executable model is intentionally theorem-class rather than theorem-exact:
-    B(N)/K + a*N^d*log2(N)^l*r(N)^p*epsilon^(-e).
-    It is used to expose which dependencies disappear under access alignment.
+    B(N)/K + a*N^d*log2(N)^l*r(N)^p*epsilon^(-e)*kappa(N)^c*nu(N)^u.
+    It is used to expose which dependencies disappear or cancel under access alignment.
     """
     sizes = _positive_sizes(N)
     rank = recommendation_rank_curve(sizes, parameters)
@@ -369,12 +492,21 @@ def recommendation_structured_cost(
         * np.power(np.log2(sizes), parameters.build_log_power)
         / parameters.repetitions
     )
+    precision = parameters.precision * np.power(sizes, -parameters.precision_exponent)
+    kappa = parameters.kappa_coefficient * np.power(sizes, parameters.kappa_exponent)
+    norm_ratio = parameters.norm_ratio_coefficient * np.power(sizes, parameters.norm_ratio_exponent)
+    if np.any(precision <= 0) or np.any(precision >= 1):
+        raise ValueError("Recommendation precision curve must stay in (0, 1).")
+    if np.any(kappa < 1) or np.any(norm_ratio < 1):
+        raise ValueError("Recommendation requires kappa(D) >= 1 and nu(D) >= 1.")
     run = (
         parameters.run_coefficient
         * np.power(sizes, parameters.dimension_power)
         * np.power(np.log2(sizes), parameters.log_power)
         * np.power(rank, parameters.rank_power)
-        * np.power(parameters.precision, -parameters.precision_power)
+        * np.power(precision, -parameters.precision_power)
+        * np.power(kappa, parameters.kappa_power)
+        * np.power(norm_ratio, parameters.norm_ratio_power)
     )
     return build + run
 

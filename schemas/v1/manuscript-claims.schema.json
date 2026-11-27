@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/manuscript-claims.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "claims"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/v1/manuscript-claims.schema.json"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "text_anchor",
+          "tables",
+          "figures",
+          "config_paths"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^[a-z]+:[a-z0-9_]+$"
+          },
+          "text_anchor": {
+            "type": "string",
+            "pattern": "^[a-z]+:[a-z0-9-]+$"
+          },
+          "tables": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "figures": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "config_paths": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^configs/.+\\.json$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

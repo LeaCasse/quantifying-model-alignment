@@ -4,12 +4,13 @@ import pytest
 from qmaudit.audit import (
     aligned_advantage,
     aligned_power_exponent,
+    conditional_penalty,
     joint_penalty,
     native_advantage,
     robust_aligned_advantage,
+    signed_log_penalty,
     verify_advantage_factorization,
 )
-from qmaudit.fragility import conditional_penalty, signed_log_penalty
 
 
 def test_factorization_identity():

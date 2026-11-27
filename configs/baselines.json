@@ -1,0 +1,277 @@
+{
+  "$schema": "../schemas/v1/baselines.schema.json",
+  "schema_version": "1.0.0",
+  "registry_id": "auditable-quantum-interfaces-baselines-v1",
+  "baselines": [
+    {
+      "baseline_id": "linear_scan",
+      "case_family": "Grover",
+      "query_tasks": [
+        "marked_item_search"
+      ],
+      "input_type": "predicate",
+      "oracle_type": "boolean_predicate",
+      "output_type": "classical_index",
+      "access_type": "black_box",
+      "cost_model_id": "grover_native_classical_query",
+      "resource_types": [
+        "query"
+      ],
+      "assumptions": [
+        "Worst-case search over an unstructured Boolean predicate."
+      ],
+      "citations": [
+        "grover1996fast",
+        "zalka1999groverOptimal"
+      ],
+      "tags": [
+        "black_box",
+        "complete_in_declared_model"
+      ]
+    },
+    {
+      "baseline_id": "cg_sparse_spd_upper_bound",
+      "case_family": "HHL",
+      "query_tasks": [
+        "state_output",
+        "observable",
+        "k_entry",
+        "full_vector"
+      ],
+      "input_type": "sparse_spd_linear_system",
+      "oracle_type": "sparse_matrix_oracle",
+      "output_type": "full_classical_vector",
+      "access_type": "random_access",
+      "cost_model_id": "cg_sparse_spd_upper_bound",
+      "resource_types": [
+        "abstract_cost"
+      ],
+      "assumptions": [
+        "Sparse symmetric positive-definite system and relative A-norm convergence criterion."
+      ],
+      "citations": [
+        "childs2017qlsa"
+      ],
+      "tags": [
+        "iterative",
+        "full_output",
+        "certified_upper_bound"
+      ]
+    },
+    {
+      "baseline_id": "dense_solver_proxy",
+      "case_family": "HHL",
+      "query_tasks": [
+        "state_output",
+        "full_vector"
+      ],
+      "input_type": "sparse_spd_linear_system",
+      "oracle_type": "sparse_matrix_oracle",
+      "output_type": "full_classical_vector",
+      "access_type": "random_access",
+      "cost_model_id": "dense_solver_proxy",
+      "resource_types": [
+        "abstract_cost"
+      ],
+      "assumptions": [
+        "Dense direct-solver arithmetic proxy."
+      ],
+      "citations": [
+        "childs2017qlsa"
+      ],
+      "tags": [
+        "direct",
+        "full_output",
+        "proxy"
+      ]
+    },
+    {
+      "baseline_id": "low_rank_sq_solution_sample_proxy",
+      "case_family": "HHL",
+      "query_tasks": [
+        "solution_sample"
+      ],
+      "input_type": "sparse_spd_linear_system",
+      "oracle_type": "sparse_matrix_oracle",
+      "output_type": "sample",
+      "access_type": "random_access",
+      "cost_model_id": "low_rank_sq_solution_sample_proxy",
+      "resource_types": [
+        "abstract_cost"
+      ],
+      "assumptions": [
+        "Stylized low-rank output proxy evaluated under the declared shared sparse-access contract; it is not a direct transcription of the cited sample/query theorem."
+      ],
+      "citations": [
+        "chia2020quantumInspired"
+      ],
+      "tags": [
+        "low_rank",
+        "transplanted_access_proxy",
+        "proxy"
+      ]
+    },
+    {
+      "baseline_id": "low_rank_sq_scalar_proxy",
+      "case_family": "HHL",
+      "query_tasks": [
+        "observable"
+      ],
+      "input_type": "sparse_spd_linear_system",
+      "oracle_type": "sparse_matrix_oracle",
+      "output_type": "classical_scalar",
+      "access_type": "random_access",
+      "cost_model_id": "low_rank_sq_scalar_proxy",
+      "resource_types": [
+        "abstract_cost"
+      ],
+      "assumptions": [
+        "Stylized low-rank scalar-output proxy evaluated under the declared shared sparse-access contract; it is not a direct transcription of the cited sample/query theorem."
+      ],
+      "citations": [
+        "chia2020quantumInspired"
+      ],
+      "tags": [
+        "low_rank",
+        "transplanted_access_proxy",
+        "proxy"
+      ]
+    },
+    {
+      "baseline_id": "low_rank_sq_k_entry_proxy",
+      "case_family": "HHL",
+      "query_tasks": [
+        "k_entry"
+      ],
+      "input_type": "sparse_spd_linear_system",
+      "oracle_type": "sparse_matrix_oracle",
+      "output_type": "classical_vector_k",
+      "access_type": "random_access",
+      "cost_model_id": "low_rank_sq_k_entry_proxy",
+      "resource_types": [
+        "abstract_cost"
+      ],
+      "assumptions": [
+        "Stylized low-rank selected-entry proxy evaluated under the declared shared sparse-access contract; it is not a direct transcription of the cited sample/query theorem."
+      ],
+      "citations": [
+        "chia2020quantumInspired"
+      ],
+      "tags": [
+        "low_rank",
+        "transplanted_access_proxy",
+        "proxy"
+      ]
+    },
+    {
+      "baseline_id": "low_rank_sq_full_proxy",
+      "case_family": "HHL",
+      "query_tasks": [
+        "state_output",
+        "full_vector"
+      ],
+      "input_type": "sparse_spd_linear_system",
+      "oracle_type": "sparse_matrix_oracle",
+      "output_type": "full_classical_vector",
+      "access_type": "random_access",
+      "cost_model_id": "low_rank_sq_full_proxy",
+      "resource_types": [
+        "abstract_cost"
+      ],
+      "assumptions": [
+        "Stylized low-rank full-output proxy evaluated under the declared shared sparse-access contract and multiplied by explicit output size; it is not a direct transcription of the cited sample/query theorem."
+      ],
+      "citations": [
+        "chia2020quantumInspired"
+      ],
+      "tags": [
+        "low_rank",
+        "full_output",
+        "transplanted_access_proxy",
+        "proxy"
+      ]
+    },
+    {
+      "baseline_id": "recommendation_sample_query",
+      "case_family": "Recommendation",
+      "query_tasks": [
+        "ambient_dimension_scaling",
+        "recommendation_sample"
+      ],
+      "input_type": "sample_query_structure",
+      "oracle_type": "sample_query_oracle",
+      "output_type": "sample",
+      "access_type": "sample_query",
+      "cost_model_id": "recommendation_classical_sq_proxy",
+      "resource_types": [
+        "abstract_cost"
+      ],
+      "assumptions": [
+        "Sample/query access, row norms and length-square sampling are supplied or explicitly constructed."
+      ],
+      "citations": [
+        "tang2019recommendation"
+      ],
+      "tags": [
+        "sample_query",
+        "dequantized",
+        "proxy"
+      ]
+    },
+    {
+      "baseline_id": "recommendation_explicit_scan",
+      "case_family": "Recommendation",
+      "query_tasks": [
+        "ambient_dimension_scaling",
+        "recommendation_sample"
+      ],
+      "input_type": "low_rank_preference_matrix",
+      "oracle_type": "none",
+      "output_type": "sample",
+      "access_type": "explicit",
+      "cost_model_id": "recommendation_classical_explicit_proxy",
+      "resource_types": [
+        "abstract_cost"
+      ],
+      "assumptions": [
+        "Explicit-access scan or reconstruction reference without sample/query primitives."
+      ],
+      "citations": [
+        "kerenidis2017recommendation"
+      ],
+      "tags": [
+        "explicit_access",
+        "misaligned_reference",
+        "proxy"
+      ]
+    },
+    {
+      "baseline_id": "qru_measure_reprepare",
+      "case_family": "QRU",
+      "query_tasks": [
+        "signed_downstream_control"
+      ],
+      "input_type": "input",
+      "oracle_type": "parameterized_circuit",
+      "output_type": "classical_scalar",
+      "access_type": "sequential",
+      "cost_model_id": "qru_measured_sampling_native",
+      "resource_types": [
+        "abstract_cost"
+      ],
+      "assumptions": [
+        "The QRU readout is measured, estimated from repeated state preparations, and re-prepared as a downstream quantum control state."
+      ],
+      "citations": [
+        "perezsalinas2020datareuploading",
+        "brassard2002amplitude",
+        "rall2021faster"
+      ],
+      "tags": [
+        "measure_reprepare",
+        "empirical",
+        "output_repair"
+      ]
+    }
+  ]
+}

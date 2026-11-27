@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/grover-scenario.schema.json",
+  "$defs": {
+    "side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build_coefficient", "build_exponent", "evaluation_coefficient", "evaluation_exponent", "query_coefficient", "query_exponent", "readout_cost", "repetitions"],
+      "properties": {
+        "build_coefficient": {"type": "number", "minimum": 0},
+        "build_exponent": {"type": "number", "minimum": 0},
+        "evaluation_coefficient": {"type": "number", "exclusiveMinimum": 0},
+        "evaluation_exponent": {"type": "number", "minimum": 0},
+        "query_coefficient": {"type": "number", "exclusiveMinimum": 0},
+        "query_exponent": {"type": "number", "exclusiveMinimum": 0},
+        "readout_cost": {"type": "number", "minimum": 0},
+        "repetitions": {"type": "integer", "minimum": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"build_coefficient": {"const": 0}}, "required": ["build_coefficient"]},
+          "then": {"properties": {"build_exponent": {"const": 0}, "repetitions": {"const": 1}}},
+          "else": {"properties": {"build_exponent": {"exclusiveMinimum": 0}}}
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "scenario_id", "description", "quantum", "classical"],
+  "properties": {
+    "$schema": {"const": "../../schemas/v1/grover-scenario.schema.json"},
+    "schema_version": {"const": "1.0.0"},
+    "scenario_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "description": {"type": "string", "minLength": 1},
+    "quantum": {"$ref": "#/$defs/side"},
+    "classical": {"$ref": "#/$defs/side"}
+  }
+}

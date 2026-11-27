@@ -1,24 +1,16 @@
 from __future__ import annotations
 
-import hashlib
 import importlib.metadata
 import json
 import platform
 import subprocess
 import sys
-from datetime import datetime, timezone
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
+from typing import Any
 
-from .config_schema import build_config_causality_signature
-
-
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+from .canonical import file_hash
+from .constants import SCHEMA_VERSION
 
 
 def _git_commit(root: Path) -> str | None:
@@ -35,73 +27,90 @@ def _git_commit(root: Path) -> str | None:
     return result.stdout.strip() or None
 
 
+def _hashes(root: Path, paths: Iterable[str | Path]) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for item in paths:
+        path = Path(item).resolve()
+        if path.is_file() and path.is_relative_to(root):
+            result[path.relative_to(root).as_posix()] = file_hash(path)
+    return dict(sorted(result.items()))
+
+
 def build_run_manifest(
     root: str | Path,
     config_paths: Iterable[str | Path],
+    schema_paths: Iterable[str | Path],
     generated_paths: Iterable[str | Path],
-) -> dict:
+    *,
+    paper_artifacts: Iterable[str | Path] = (),
+    source_assets: Iterable[str | Path] = (),
+    source_files: Iterable[str | Path] = (),
+    release_metadata: dict[str, Any],
+    config_consumption: dict[str, Any],
+    causality_signatures: dict[str, Any],
+    claim_provenance: dict[str, Any],
+    publication_map: dict[str, Any],
+    citation_audit: dict[str, Any],
+    inventory_audit: dict[str, Any],
+    figure_semantics: dict[str, Any],
+    dashboard: dict[str, Any],
+) -> dict[str, Any]:
     root = Path(root).resolve()
-    configs = [Path(path).resolve() for path in config_paths]
-    generated = [Path(path).resolve() for path in generated_paths]
-
     package_versions: dict[str, str] = {}
-    for package in ("numpy", "matplotlib", "pytest"):
+    for package in (
+        "numpy",
+        "matplotlib",
+        "jsonschema",
+        "pillow",
+        "fonttools",
+        "scipy",
+        "qiskit",
+        "python-flint",
+        "pytest",
+        "ruff",
+    ):
         try:
             package_versions[package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:
             continue
 
-    config_causality = build_config_causality_signature(root / "configs")
-    paper_figure_pairs = {}
-    for figure in sorted((root / "figures").glob("*.png")):
-        source = root / "outputs" / "figures" / figure.name
-        if source.is_file():
-            paper_figure_pairs[str(figure.relative_to(root))] = {
-                "source": str(source.relative_to(root)),
-                "hash_matches_source": _sha256(figure) == _sha256(source),
-            }
-
-    paper_table_pairs = {}
-    for table in sorted((root / "tables").glob("*.tex")):
-        source = root / "outputs" / "tables" / table.name
-        if source.is_file():
-            paper_table_pairs[str(table.relative_to(root))] = {
-                "source": str(source.relative_to(root)),
-                "hash_matches_source": _sha256(table) == _sha256(source),
-            }
-
+    qru_artifacts = inventory_audit.get("qru_artifacts", [])
     return {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "manifest_schema_version": SCHEMA_VERSION,
+        "release_id": release_metadata["release_id"],
+        "include_qru_case": release_metadata["include_qru_case"],
+        "source_date_epoch": release_metadata["source_date_epoch"],
+        "build_command": "qmaudit release",
         "python_version": sys.version.split()[0],
         "platform": platform.platform(),
         "git_commit": _git_commit(root),
         "package_versions": package_versions,
-        "config_causality": {
-            "status": config_causality["status"],
-            "probe_count": config_causality["probe_count"],
-            "signature_hash": config_causality["signature_hash"],
+        "schema_versions": dict.fromkeys(_hashes(root, schema_paths), SCHEMA_VERSION),
+        "schema_hashes": _hashes(root, schema_paths),
+        "config_hashes": _hashes(root, config_paths),
+        "source_asset_hashes": _hashes(root, source_assets),
+        "source_file_hashes": _hashes(root, source_files),
+        "selected_paper_artifact_hashes": _hashes(root, paper_artifacts),
+        "generated_file_hashes": _hashes(root, generated_paths),
+        "config_consumption": {
+            "all_release_fields_consumed": config_consumption["all_release_fields_consumed"],
+            "report": "outputs/reports/config_consumption.json",
         },
-        "paper_figure_sources": paper_figure_pairs,
-        "paper_table_sources": paper_table_pairs,
-        "config_files": {
-            str(path.relative_to(root)): _sha256(path)
-            for path in configs
-            if path.is_file() and path.is_relative_to(root)
+        "causality_signatures": causality_signatures,
+        "claims": claim_provenance,
+        "publication_map": publication_map,
+        "figure_semantics": {
+            "style_registry": figure_semantics["evidence_styles"],
+            "trace": "outputs/release/figure_semantics.json",
         },
-        "generated_files": [
-            str(path.relative_to(root))
-            for path in generated
-            if path.is_file() and path.is_relative_to(root)
-        ],
-        "generated_file_hashes": {
-            str(path.relative_to(root)): _sha256(path)
-            for path in generated
-            if path.is_file() and path.is_relative_to(root)
-        },
+        "citation_audit": citation_audit,
+        "generated_inventory": inventory_audit,
+        "qru_artifacts": qru_artifacts,
+        "dashboard": dashboard,
     }
 
 
-def write_run_manifest(path: str | Path, payload: dict) -> None:
+def write_run_manifest(path: str | Path, payload: dict[str, Any]) -> None:
     output_path = Path(path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    output_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")

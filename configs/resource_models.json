@@ -1,0 +1,161 @@
+{
+  "$schema": "../schemas/v1/resource-models.schema.json",
+  "schema_version": "1.0.0",
+  "registry_id": "auditable-resource-models-v1",
+  "resource_models": [
+    {
+      "resource_model_id": "grover_black_box_query",
+      "cost_model_ids": ["grover_native_quantum_query", "grover_native_classical_query"],
+      "technology_model": "black_box_oracle",
+      "accounting_scope": "query_level",
+      "certification_ceiling": "query_level",
+      "units": {"query": "oracle_calls"},
+      "build_cost_treatment": "excluded_supplied",
+      "memory_cost_treatment": "not_applicable",
+      "value_status": "declared",
+      "scalarization_allowed": true,
+      "assumptions": ["The shared predicate oracle is supplied as the primitive resource."]
+    },
+    {
+      "resource_model_id": "grover_declared_end_to_end",
+      "cost_model_ids": ["grover_search_cost"],
+      "technology_model": "abstract_model",
+      "accounting_scope": "end_to_end_model",
+      "certification_ceiling": "end_to_end_model",
+      "units": {"abstract_cost": "declared_normalized_cost_unit"},
+      "build_cost_treatment": "included",
+      "memory_cost_treatment": "not_applicable",
+      "value_status": "declared",
+      "scalarization_allowed": true,
+      "assumptions": ["Construction and evaluation terms are included exactly as declared by the Grover scenario."]
+    },
+    {
+      "resource_model_id": "hhl_idealized_sparse_oracle",
+      "cost_model_ids": ["hhl_state_proxy", "hhl_observable_proxy", "hhl_k_entry_proxy"],
+      "technology_model": "idealized_sparse_oracle",
+      "accounting_scope": "query_level",
+      "certification_ceiling": "query_level",
+      "units": {"abstract_cost": "declared_sparse_oracle_cost_unit"},
+      "build_cost_treatment": "excluded_supplied",
+      "memory_cost_treatment": "excluded_supplied",
+      "value_status": "declared",
+      "scalarization_allowed": true,
+      "assumptions": ["Sparse matrix and state-preparation oracles are supplied; no physical loading cost is certified."]
+    },
+    {
+      "resource_model_id": "hhl_explicit_output_accounting",
+      "cost_model_ids": ["hhl_state_proxy+full_output", "hhl_full_output_size_lower_bound"],
+      "technology_model": "abstract_model",
+      "accounting_scope": "end_to_end_model",
+      "certification_ceiling": "end_to_end_model",
+      "units": {"abstract_cost": "declared_normalized_cost_unit"},
+      "build_cost_treatment": "excluded_supplied",
+      "memory_cost_treatment": "included",
+      "value_status": "declared",
+      "scalarization_allowed": true,
+      "assumptions": ["Explicit output writing is counted separately from sparse-oracle access."]
+    },
+    {
+      "resource_model_id": "hhl_classical_abstract_end_to_end",
+      "cost_model_ids": [
+        "cg_sparse_spd_upper_bound",
+        "dense_solver_proxy",
+        "low_rank_sq_solution_sample_proxy",
+        "low_rank_sq_scalar_proxy",
+        "low_rank_sq_k_entry_proxy",
+        "low_rank_sq_full_proxy"
+      ],
+      "technology_model": "abstract_model",
+      "accounting_scope": "end_to_end_model",
+      "certification_ceiling": "end_to_end_model",
+      "units": {"abstract_cost": "declared_normalized_cost_unit"},
+      "build_cost_treatment": "claim_dependent_explicit",
+      "memory_cost_treatment": "claim_dependent_explicit",
+      "value_status": "declared",
+      "scalarization_allowed": true,
+      "assumptions": ["Arithmetic, output and access assumptions remain those declared by each classical baseline."]
+    },
+    {
+      "resource_model_id": "recommendation_idealized_qram",
+      "cost_model_ids": ["recommendation_quantum_structured_proxy"],
+      "technology_model": "idealized_qram",
+      "accounting_scope": "query_level",
+      "certification_ceiling": "query_level",
+      "units": {"abstract_cost": "idealized_qram_query_cost_unit"},
+      "build_cost_treatment": "excluded_supplied",
+      "memory_cost_treatment": "excluded_supplied",
+      "value_status": "declared",
+      "scalarization_allowed": true,
+      "assumptions": ["Coherent data access is idealized; this resource model cannot certify an end-to-end result."]
+    },
+    {
+      "resource_model_id": "recommendation_classical_sample_query",
+      "cost_model_ids": ["recommendation_classical_sq_proxy"],
+      "technology_model": "classical_sample_query_structure",
+      "accounting_scope": "end_to_end_model",
+      "certification_ceiling": "end_to_end_model",
+      "units": {"abstract_cost": "declared_normalized_cost_unit"},
+      "build_cost_treatment": "claim_dependent_explicit",
+      "memory_cost_treatment": "claim_dependent_explicit",
+      "value_status": "declared",
+      "scalarization_allowed": true,
+      "assumptions": ["Build, memory and amortization are declared separately by the claim preprocessing contract."]
+    },
+    {
+      "resource_model_id": "recommendation_classical_explicit",
+      "cost_model_ids": ["recommendation_classical_explicit_proxy"],
+      "technology_model": "classical_explicit_access",
+      "accounting_scope": "end_to_end_model",
+      "certification_ceiling": "end_to_end_model",
+      "units": {"abstract_cost": "declared_normalized_cost_unit"},
+      "build_cost_treatment": "not_applicable",
+      "memory_cost_treatment": "included",
+      "value_status": "declared",
+      "scalarization_allowed": true,
+      "assumptions": ["The explicit representation is scanned or reconstructed without sample/query primitives."]
+    },
+    {
+      "resource_model_id": "qru_empirical_state_preparation",
+      "cost_model_ids": [
+        "qru_coherent_precision_empirical",
+        "qru_measured_reprepare_empirical",
+        "qru_measured_sampling_native"
+      ],
+      "technology_model": "empirical_state_preparation",
+      "accounting_scope": "empirical_protocol",
+      "certification_ceiling": "empirical_only",
+      "units": {"abstract_cost": "state_preparation_calls"},
+      "build_cost_treatment": "not_applicable",
+      "memory_cost_treatment": "not_applicable",
+      "value_status": "declared",
+      "scalarization_allowed": true,
+      "assumptions": ["Counts are finite-protocol state-preparation calls, not hardware wall-clock costs."]
+    },
+    {
+      "resource_model_id": "compiled_qrom_logical_contract",
+      "cost_model_ids": [],
+      "technology_model": "compiled_qrom",
+      "accounting_scope": "logical_circuit",
+      "certification_ceiling": "logical_circuit",
+      "units": {"gate": "logical_gates", "depth": "logical_layers", "memory": "logical_ancilla_qubits"},
+      "build_cost_treatment": "included",
+      "memory_cost_treatment": "included",
+      "value_status": "declared",
+      "scalarization_allowed": false,
+      "assumptions": ["QROM is compiled into a logical circuit; no physical fault-tolerant scalar cost is implied."]
+    },
+    {
+      "resource_model_id": "fault_tolerant_unknown_placeholder",
+      "cost_model_ids": [],
+      "technology_model": "fault_tolerant_placeholder",
+      "accounting_scope": "logical_circuit",
+      "certification_ceiling": "qualitative_only",
+      "units": {"gate": "logical_gates", "depth": "logical_layers", "memory": "logical_qubits"},
+      "build_cost_treatment": "unknown",
+      "memory_cost_treatment": "unknown",
+      "value_status": "unknown",
+      "scalarization_allowed": false,
+      "assumptions": ["No numerical fault-tolerant estimate is available in this release."]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/recommendation.schema.json",
+  "$defs": {
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_coefficient",
+        "log_power",
+        "rank_power",
+        "precision_power",
+        "dimension_power",
+        "kappa_power",
+        "norm_ratio_power"
+      ],
+      "properties": {
+        "run_coefficient": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "log_power": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rank_power": {
+          "type": "number",
+          "minimum": 0
+        },
+        "precision_power": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dimension_power": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kappa_power": {
+          "type": "number",
+          "minimum": 0
+        },
+        "norm_ratio_power": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "N_min_exp",
+    "N_max_exp",
+    "num_points",
+    "rank_coefficient",
+    "rank_exponent",
+    "precision",
+    "precision_exponent",
+    "quantum",
+    "sample_query_classical",
+    "explicit_classical",
+    "shared_build",
+    "kappa_coefficient",
+    "norm_ratio_coefficient",
+    "kappa_exponent",
+    "norm_ratio_exponent"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/v1/recommendation.schema.json"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "N_min_exp": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "N_max_exp": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "num_points": {
+      "type": "integer",
+      "minimum": 3
+    },
+    "rank_coefficient": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "rank_exponent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "precision": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "quantum": {
+      "$ref": "#/$defs/run"
+    },
+    "sample_query_classical": {
+      "$ref": "#/$defs/run"
+    },
+    "explicit_classical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coefficient",
+        "dimension_power"
+      ],
+      "properties": {
+        "coefficient": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dimension_power": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "shared_build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coefficient",
+        "exponent",
+        "log_power",
+        "amortized_repetitions"
+      ],
+      "properties": {
+        "coefficient": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "exponent": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "log_power": {
+          "type": "number",
+          "minimum": 0
+        },
+        "amortized_repetitions": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "precision_exponent": {
+      "type": "number",
+      "minimum": 0
+    },
+    "kappa_coefficient": {
+      "type": "number",
+      "minimum": 1,
+      "description": "Dimensionless quantity constrained to be at least one."
+    },
+    "norm_ratio_coefficient": {
+      "type": "number",
+      "minimum": 1,
+      "description": "Dimensionless quantity constrained to be at least one."
+    },
+    "kappa_exponent": {
+      "type": "number",
+      "minimum": 0
+    },
+    "norm_ratio_exponent": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

@@ -1,10 +1,16 @@
+import csv
+from pathlib import Path
+
 import numpy as np
+import pytest
 
 from qmaudit.costs import (
     RecommendationCostParameters,
     recommendation_explicit_access_cost,
     recommendation_structured_cost,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_structured_cost_is_polylog_when_dimension_power_zero():
@@ -83,6 +89,59 @@ def test_shared_build_pushes_matched_ratio_toward_one():
         build_exponent=1.0,
         build_log_power=1.0,
     )
-    ratio_given = recommendation_structured_cost(N, c_run) / recommendation_structured_cost(N, q_run)
-    ratio_build = recommendation_structured_cost(N, c_build) / recommendation_structured_cost(N, q_build)
+    ratio_given = recommendation_structured_cost(N, c_run) / recommendation_structured_cost(
+        N, q_run
+    )
+    ratio_build = recommendation_structured_cost(N, c_build) / recommendation_structured_cost(
+        N, q_build
+    )
     assert abs(ratio_build[0] - 1.0) < abs(ratio_given[0] - 1.0)
+
+
+def test_conditioning_and_norm_dependencies_are_executed_when_declared():
+    N = np.array([2.0**10, 2.0**20])
+    base = RecommendationCostParameters(
+        rank_coefficient=2.0,
+        precision=0.5,
+        kappa_coefficient=1.0,
+        kappa_exponent=0.25,
+        norm_ratio_coefficient=1.0,
+        norm_ratio_exponent=0.1,
+    )
+    active = RecommendationCostParameters(
+        rank_coefficient=2.0,
+        precision=0.5,
+        kappa_coefficient=1.0,
+        kappa_exponent=0.25,
+        norm_ratio_coefficient=1.0,
+        norm_ratio_exponent=0.1,
+        kappa_power=2.0,
+        norm_ratio_power=1.0,
+    )
+    base_cost = recommendation_structured_cost(N, base)
+    active_cost = recommendation_structured_cost(N, active)
+    expected_growth = (N[1] / N[0]) ** (2.0 * 0.25 + 0.1)
+    assert (active_cost[1] / base_cost[1]) / (active_cost[0] / base_cost[0]) == pytest.approx(
+        expected_growth
+    )
+
+
+def test_recommendation_theorem_class_is_not_numeric_proxy():
+    with (ROOT / "outputs" / "audit" / "claims.csv").open(newline="", encoding="utf-8") as handle:
+        rows = {row["claim_id"]: row for row in csv.DictReader(handle)}
+    theorem = rows["recommendation:theorem_class_access"]
+    numeric = rows["recommendation:matched_sample_query"]
+    assert theorem["claim_status"] == "THEOREM_CLASS"
+    assert theorem["claim_target"] == "scaling_exponent"
+    assert theorem["ratio_evidence"] == "undefined"
+    assert theorem["raa"] == ""
+    assert numeric["claim_status"] == "STYLIZED_SCENARIO"
+    assert numeric["ratio_evidence"] == "stylized_estimate"
+
+
+def test_recommendation_scaling_statement_is_qualified():
+    with (ROOT / "outputs" / "audit" / "claims.csv").open(newline="", encoding="utf-8") as handle:
+        rows = {row["claim_id"]: row for row in csv.DictReader(handle)}
+    statement = rows["recommendation:theorem_class_access"]
+    assert "ambient_dimension" in statement["scaling_status"]
+    assert statement["raa"] == ""

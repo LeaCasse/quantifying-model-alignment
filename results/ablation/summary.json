@@ -1,0 +1,178 @@
+{
+  "coherent_block": {
+    "infidelity_crossover_phase_bits": 5,
+    "largest_phase_bits": 7,
+    "mean_reduced_downstream_infidelity": {
+      "coherent_qae_sine": 0.00034264301789162254,
+      "coherent_qae_tophat": 0.004399241377328886,
+      "measured_sampling": 0.0020652653806897516
+    },
+    "mean_success_radius": {
+      "coherent_qae_sine": 0.027622525139128617,
+      "coherent_qae_tophat": 0.019095880376127868,
+      "measured_sampling": 0.07258629893498517
+    },
+    "n_tasks": 12,
+    "query_scaling_slope": {
+      "coherent_qae_sine": -0.9496943098128665,
+      "coherent_qae_tophat": -0.9261525905095275,
+      "measured_sampling": -0.48154335653219654
+    },
+    "readout_channel_choi_negativity": {
+      "coherent": 0.4999999999999998,
+      "measured": 0.0
+    },
+    "readout_channel_choi_purity": {
+      "coherent": 0.9999999999999991,
+      "measured": 0.4999999999999997
+    },
+    "reduced_infidelity_interval": {
+      "coherent_qae_sine": {
+        "high": 0.0003484982216860589,
+        "low": 0.00033693189175561033,
+        "mean": 0.00034264301789162254
+      },
+      "coherent_qae_tophat": {
+        "high": 0.004617390402840546,
+        "low": 0.004192796893339162,
+        "mean": 0.004399241377328886
+      },
+      "measured_sampling": {
+        "high": 0.0021017451896705513,
+        "low": 0.0020303310666188686,
+        "mean": 0.0020652653806897516
+      }
+    },
+    "sine_infidelity_wins": 12,
+    "sine_success_radius_wins": 12,
+    "sine_taper_preparation_compiled_cx": 74,
+    "sine_taper_preparation_compiled_depth": 76,
+    "sine_taper_work_qubits": 1,
+    "sine_to_sampling_infidelity_ratio": 0.1659075008448491,
+    "sine_to_sampling_success_radius_ratio": 0.38054736974356335,
+    "sine_to_tophat_infidelity_ratio": 0.0778868419581167,
+    "state_preparation_oracle_calls": 255,
+    "success_radius_interval": {
+      "coherent_qae_sine": {
+        "high": 0.028604323559963254,
+        "low": 0.026419264635666607,
+        "mean": 0.027622525139128617
+      },
+      "coherent_qae_tophat": {
+        "high": 0.020227077043693347,
+        "low": 0.018334539963261474,
+        "mean": 0.019095880376127868
+      },
+      "measured_sampling": {
+        "high": 0.07349242757199456,
+        "low": 0.07172001191106965,
+        "mean": 0.07258629893498517
+      }
+    }
+  },
+  "configuration": {
+    "coherent_tapers": [
+      "tophat",
+      "sine"
+    ],
+    "depth": 4,
+    "gamma": 0.8,
+    "gauge_amplitudes": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "gauge_profiles": [
+      "smooth_random",
+      "adversarial"
+    ],
+    "geometry_depth": 5,
+    "geometry_points": 241,
+    "interface_phase_bits": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "max_nfev": 320,
+    "n_per_split": 61,
+    "n_tasks": 12,
+    "restarts": 3,
+    "success_probability": 0.8,
+    "target_bandwidth": 4,
+    "target_peak": 0.85
+  },
+  "feature_block": {
+    "full_reupload_effective_dimension_mean": 4.980765447233693,
+    "full_reupload_functional_rank_mean": 8.0,
+    "full_reupload_high_frequency_fidelity_mean": 0.9951157023877059,
+    "full_reupload_test_rmse": {
+      "high": 0.03584498241268544,
+      "low": 0.01278248595760266,
+      "mean": 0.02325459631575158
+    },
+    "full_reupload_wins": 12,
+    "mean_downstream_infidelity_reduction_fraction": 0.9933989454349601,
+    "mean_rmse_reduction_fraction": 0.9409585145869283,
+    "n_tasks": 12,
+    "observed_bandwidth_by_upload": {
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        4
+      ]
+    },
+    "single_upload_effective_dimension_mean": 1.8846008150715672,
+    "single_upload_functional_rank_mean": 2.0,
+    "single_upload_high_frequency_fidelity_mean": 0.0,
+    "single_upload_test_rmse": {
+      "high": 0.4108528707399016,
+      "low": 0.3711819726819205,
+      "mean": 0.3938687543691611
+    }
+  },
+  "fingerprint": "a2cd05d0a5b11508",
+  "geometry_block": {
+    "maximum_gauge_amplitude": 3.0,
+    "quaternion_bloch_reconstruction_max_error": 1.1247859265068955e-15,
+    "quaternion_quotient_downstream_infidelity": {
+      "high": 3.956027866583454e-27,
+      "low": 3.956027866583454e-27,
+      "mean": 3.956027866583454e-27
+    },
+    "raw_lift_downstream_infidelity": {
+      "adversarial": {
+        "high": 0.32882107895765345,
+        "low": 0.19017879382468442,
+        "mean": 0.26117810644507683
+      },
+      "smooth_random": {
+        "high": 0.180029406388237,
+        "low": 0.032087277698227466,
+        "mean": 0.0848957536760171
+      }
+    },
+    "state_quaternion_distance_max_error": 2.2962447915331197e-13,
+    "state_quaternion_quotient_max_infidelity_discrepancy": 1.1805014140843404e-25,
+    "state_quotient_downstream_infidelity": {
+      "high": 6.652678492349142e-28,
+      "low": 6.652678492349142e-28,
+      "mean": 6.652678492349142e-28
+    }
+  },
+  "implementation_digest": "467e98174a0aed99",
+  "protocol_version": 2
+}

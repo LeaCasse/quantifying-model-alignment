@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from qmaudit.config_schema import build_config_causality_signature
+from qmaudit.project import PAPER_FIGURES, PAPER_MACROS, PAPER_TABLES
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "outputs" / "manifests" / "run_manifest.json"
@@ -19,16 +19,17 @@ def _sha256(path: Path) -> str:
 
 
 def _manifest() -> dict:
-    assert MANIFEST.is_file(), "run run_all.py --clean before pytest"
+    assert MANIFEST.is_file(), "run qmaudit release before pytest"
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
 
-def test_manifest_config_hashes_match_current_files():
+def test_manifest_config_and_schema_hashes_match_current_files():
     manifest = _manifest()
-    for relative, digest in manifest["config_files"].items():
-        path = ROOT / relative
-        assert path.is_file(), relative
-        assert _sha256(path) == digest
+    for section in ("config_hashes", "schema_hashes"):
+        for relative, digest in manifest[section].items():
+            path = ROOT / relative
+            assert path.is_file(), relative
+            assert _sha256(path) == digest
 
 
 def test_manifest_generated_hashes_match_current_files():
@@ -39,34 +40,57 @@ def test_manifest_generated_hashes_match_current_files():
         assert _sha256(path) == digest
 
 
-def test_manifest_paper_figures_are_synced_from_outputs():
+def test_manifest_records_exact_selected_artifacts():
     manifest = _manifest()
     expected = {
-        "figures/survival_audit_plot.png",
-        "figures/alignment_fragility_atlas.png",
-        "figures/grover_finite_vs_asymptotic.png",
+        *(f"paper/figures/{name}" for name in PAPER_FIGURES),
+        *(f"paper/tables/{name}" for name in PAPER_TABLES),
+        *(f"paper/generated/{name}" for name in PAPER_MACROS),
     }
-    assert set(manifest["paper_figure_sources"]) == expected
-    for relative, record in manifest["paper_figure_sources"].items():
-        assert record["hash_matches_source"] is True
-        assert _sha256(ROOT / relative) == _sha256(ROOT / record["source"])
+    assert set(manifest["selected_paper_artifact_hashes"]) == expected
+    for relative, digest in manifest["selected_paper_artifact_hashes"].items():
+        assert _sha256(ROOT / relative) == digest
+        assert manifest["generated_file_hashes"][relative] == digest
 
 
-def test_manifest_records_current_config_causality_signature():
+def test_manifest_records_source_assets_and_integrated_release_guards():
     manifest = _manifest()
-    current = build_config_causality_signature(ROOT / "configs")
-    assert manifest["config_causality"]["signature_hash"] == current["signature_hash"]
-    assert manifest["config_causality"]["probe_count"] == current["probe_count"]
+    required_qru_sources = {
+        "results/ablation/features.csv",
+        "results/ablation/geometry.csv",
+        "results/ablation/coherence.csv",
+        "results/coherent/register_tasks.csv",
+        "results/coherent/interface_summary.json",
+        "results/geometric/benchmark_summary.json",
+    }
+    assert required_qru_sources <= set(manifest["source_asset_hashes"])
+    for relative, digest in manifest["source_asset_hashes"].items():
+        assert _sha256(ROOT / relative) == digest
+    assert manifest["include_qru_case"] is True
+    assert set(manifest["qru_artifacts"]) == {
+        "paper/figures/qru_alignment_evidence.pdf",
+        "paper/figures/qru_coherent_signed_interface.pdf",
+    }
+    assert manifest["config_consumption"]["all_release_fields_consumed"] is True
+    assert set(manifest["causality_signatures"]["families"]) == {
+        "baselines",
+        "grover",
+        "hhl",
+        "qru",
+        "recommendation",
+    }
+    assert manifest["citation_audit"]["status"] == "ok"
 
 
-def test_manifest_paper_tables_are_synced_from_outputs():
+def test_manifest_hashes_release_and_verification_sources():
     manifest = _manifest()
     expected = {
-        "tables/hhl_output_task_audit.tex",
-        "tables/case_study_audit_summary.tex",
-        "tables/symbol_table.tex",
+        "references.bib",
+        ".github/workflows/test.yml",
+        "tests/test_release_contract.py",
+        "src/qmaudit/pipeline.py",
+        "src/qmaudit/studies/qru.py",
     }
-    assert set(manifest["paper_table_sources"]) == expected
-    for relative, record in manifest["paper_table_sources"].items():
-        assert record["hash_matches_source"] is True
-        assert _sha256(ROOT / relative) == _sha256(ROOT / record["source"])
+    assert expected <= set(manifest["source_file_hashes"])
+    for relative in expected:
+        assert manifest["source_file_hashes"][relative] == _sha256(ROOT / relative)

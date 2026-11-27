@@ -1,0 +1,209 @@
+{
+  "$schema": "../schemas/v1/manuscript-claims.schema.json",
+  "schema_version": "1.0.0",
+  "claims": [
+    {
+      "claim_id": "grover:amortized_oracle_build",
+      "text_anchor": "subsec:grover",
+      "tables": [
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [
+        "paper/figures/grover_finite_vs_asymptotic.pdf",
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/grover.json",
+        "configs/grover/amortized_oracle_build.json"
+      ]
+    },
+    {
+      "claim_id": "grover:asymmetric_oracle_build",
+      "text_anchor": "subsec:grover",
+      "tables": [
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [
+        "paper/figures/grover_finite_vs_asymptotic.pdf",
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/grover.json",
+        "configs/grover/asymmetric_oracle_build.json"
+      ]
+    },
+    {
+      "claim_id": "grover:black_box_shared",
+      "text_anchor": "subsec:grover",
+      "tables": [
+        "paper/tables/claim_evidence_ledger.tex",
+        "paper/tables/baseline_search_summary.tex"
+      ],
+      "figures": [
+        "paper/figures/grover_finite_vs_asymptotic.pdf",
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/grover.json",
+        "configs/grover/black_box_shared.json"
+      ]
+    },
+    {
+      "claim_id": "grover:shared_predicate_e2e",
+      "text_anchor": "subsec:grover",
+      "tables": [
+        "paper/tables/claim_evidence_ledger.tex",
+        "paper/tables/baseline_search_summary.tex"
+      ],
+      "figures": [
+        "paper/figures/grover_finite_vs_asymptotic.pdf",
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/grover.json",
+        "configs/grover/shared_predicate_e2e.json"
+      ]
+    },
+    {
+      "claim_id": "hhl:state_output",
+      "text_anchor": "subsec:hhl",
+      "tables": [
+        "paper/tables/output_interface_audit.tex",
+        "paper/tables/claim_evidence_ledger.tex",
+        "paper/tables/baseline_search_summary.tex"
+      ],
+      "figures": [
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/hhl.json"
+      ]
+    },
+    {
+      "claim_id": "hhl:solution_sample",
+      "text_anchor": "subsec:hhl",
+      "tables": [
+        "paper/tables/output_interface_audit.tex",
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/hhl.json"
+      ]
+    },
+    {
+      "claim_id": "hhl:observable",
+      "text_anchor": "subsec:hhl",
+      "tables": [
+        "paper/tables/output_interface_audit.tex",
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/hhl.json"
+      ]
+    },
+    {
+      "claim_id": "hhl:k_entry",
+      "text_anchor": "subsec:hhl",
+      "tables": [
+        "paper/tables/output_interface_audit.tex",
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/hhl.json"
+      ]
+    },
+    {
+      "claim_id": "hhl:full_vector",
+      "text_anchor": "subsec:hhl",
+      "tables": [
+        "paper/tables/output_interface_audit.tex",
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/hhl.json"
+      ]
+    },
+    {
+      "claim_id": "recommendation:theorem_class_access",
+      "text_anchor": "subsec:recommendation",
+      "tables": [
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [],
+      "config_paths": [
+        "configs/recommendation.json"
+      ]
+    },
+    {
+      "claim_id": "recommendation:matched_sample_query",
+      "text_anchor": "subsec:recommendation",
+      "tables": [
+        "paper/tables/claim_evidence_ledger.tex",
+        "paper/tables/baseline_search_summary.tex"
+      ],
+      "figures": [
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/recommendation.json"
+      ]
+    },
+    {
+      "claim_id": "recommendation:shared_build_amortized",
+      "text_anchor": "subsec:recommendation",
+      "tables": [
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/recommendation.json"
+      ]
+    },
+    {
+      "claim_id": "recommendation:shared_build_one_shot",
+      "text_anchor": "subsec:recommendation",
+      "tables": [
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/recommendation.json"
+      ]
+    },
+    {
+      "claim_id": "qru:coherent_interface_repair",
+      "text_anchor": "subsec:qru-repair",
+      "tables": [
+        "paper/tables/baseline_search_summary.tex",
+        "paper/tables/output_interface_audit.tex",
+        "paper/tables/claim_evidence_ledger.tex"
+      ],
+      "figures": [
+        "paper/figures/audit_and_interface_repair.pdf",
+        "paper/figures/qru_coherent_signed_interface.pdf",
+        "paper/figures/qru_alignment_evidence.pdf",
+        "paper/figures/cross_case_audit.pdf"
+      ],
+      "config_paths": [
+        "configs/qru.json",
+        "configs/baselines.json"
+      ]
+    }
+  ]
+}

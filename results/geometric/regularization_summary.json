@@ -1,0 +1,145 @@
+{
+  "candidate_accepted_counts": {
+    "0.0": 24,
+    "0.001": 23,
+    "0.003": 24,
+    "0.01": 24,
+    "0.03": 24,
+    "0.1": 23,
+    "0.3": 24,
+    "1.0": 23,
+    "3.0": 22
+  },
+  "candidate_feasible_counts": {
+    "0.0": 24,
+    "0.001": 23,
+    "0.003": 22,
+    "0.01": 15,
+    "0.03": 6,
+    "0.1": 3,
+    "0.3": 2,
+    "1.0": 1,
+    "3.0": 0
+  },
+  "candidate_success_counts": {
+    "0.0": 20,
+    "0.001": 21,
+    "0.003": 20,
+    "0.01": 21,
+    "0.03": 22,
+    "0.1": 21,
+    "0.3": 22,
+    "1.0": 21,
+    "3.0": 20
+  },
+  "configuration": {
+    "diagnostic_points": 1201,
+    "lambdas": [
+      0.0,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "max_nfev": 120,
+    "optimality_tolerance": 0.0002,
+    "validation_infidelity_budget": 0.0001,
+    "validation_velocity_distortion_budget": 0.01
+  },
+  "fingerprint": "37ee57cf73fac5df",
+  "horizontal_lift": {
+    "horizontalized_phase_span": 2.247628947467484,
+    "horizontalized_raw_action": 1.576631444071152,
+    "horizontalized_vertical_action": 5.028073461691867e-11,
+    "maximum_ray_infidelity": 1.9984014443252818e-15,
+    "original_horizontal_action": 1.576662816162411,
+    "original_vertical_action": 0.27054627427217903,
+    "original_waste_fraction": 0.1464621821498984,
+    "representative_task": 9
+  },
+  "implementation_digest": "3dc6d525ed5cc33b",
+  "matched_compute_control": {
+    "lambda": 0.0,
+    "same_initialization": true,
+    "same_max_nfev": true,
+    "test_initial_to_control_infidelity_delta": {
+      "bca95_lower": -7.239390540566788e-07,
+      "bca95_upper": 4.2549188714511704e-08,
+      "mean": -1.2289838831734979e-07,
+      "median": -1.2526102233822084e-12
+    },
+    "test_initial_to_control_vertical_reduction": {
+      "bca95_lower": -0.018161493664640187,
+      "bca95_upper": 0.0004005688038077093,
+      "mean": -0.003413120753196372,
+      "median": 1.3396502424045664e-07
+    }
+  },
+  "n_tasks": 24,
+  "optimization_fingerprint": "53f0edf965809ae8",
+  "protocol_version": 3,
+  "selected_all_accepted": true,
+  "selected_lambda_counts": {
+    "0.0": 0,
+    "0.001": 2,
+    "0.003": 7,
+    "0.01": 9,
+    "0.03": 3,
+    "0.1": 1,
+    "0.3": 1,
+    "1.0": 1,
+    "3.0": 0
+  },
+  "selected_maximum_optimality": 0.00010370232137901383,
+  "selected_solver_success_fraction": 0.875,
+  "selected_test_control_state_infidelity": {
+    "bca95_lower": 3.9919082666136525e-05,
+    "bca95_upper": 8.788473252657568e-05,
+    "mean": 5.443169593889088e-05,
+    "median": 4.657739248729673e-05
+  },
+  "selected_test_horizontal_action_relative_change": {
+    "bca95_lower": -0.013254780837883107,
+    "bca95_upper": -0.0013684509114837101,
+    "mean": -0.004669532667453864,
+    "median": -0.0007945819432218504
+  },
+  "selected_test_infidelity_delta": {
+    "bca95_lower": 2.9680470868301473e-05,
+    "bca95_upper": 5.508269788828354e-05,
+    "mean": 4.1710144481952077e-05,
+    "median": 3.759456501971399e-05
+  },
+  "selected_test_projective_velocity_distortion": {
+    "bca95_lower": 0.0017661540018745502,
+    "bca95_upper": 0.0037249981868552858,
+    "mean": 0.002598537308615608,
+    "median": 0.0019668645839319944
+  },
+  "selected_test_raw_action_reduction": {
+    "bca95_lower": 0.11436290696393657,
+    "bca95_upper": 0.2765006172578632,
+    "mean": 0.1787542720274232,
+    "median": 0.1051263417338889
+  },
+  "selected_test_vertical_reduction": {
+    "bca95_lower": 0.32719740503825995,
+    "bca95_upper": 0.6091919007830918,
+    "mean": 0.46428122777793357,
+    "median": 0.4553046951276112
+  },
+  "selected_test_vertical_retained_median": 0.5446953048723888,
+  "selected_test_waste_fraction": {
+    "control_median": 0.2927421155413718,
+    "selected_median": 0.19380875372118667
+  },
+  "selected_validation_constraints": {
+    "maximum_infidelity_delta": 8.405250447011996e-05,
+    "maximum_velocity_distortion": 0.008101996338606737
+  },
+  "trained_config_fingerprint": "aea5884025f0f7b3"
+}

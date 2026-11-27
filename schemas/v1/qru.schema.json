@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/qru.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "claim_id",
+    "task_id",
+    "data_files",
+    "methods",
+    "precision_grid",
+    "fit_domain",
+    "accuracy"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/v1/qru.schema.json"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "claim_id": {
+      "const": "qru:coherent_interface_repair"
+    },
+    "task_id": {
+      "const": "signed_downstream_control"
+    },
+    "data_files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feature_ablation",
+        "geometry_ablation",
+        "coherence_ablation",
+        "register_tasks",
+        "interface_summary",
+        "benchmark_summary"
+      ],
+      "properties": {
+        "feature_ablation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometry_ablation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coherence_ablation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "register_tasks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interface_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benchmark_summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "methods": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coherent",
+        "coherent_control",
+        "classical"
+      ],
+      "properties": {
+        "coherent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coherent_control": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classical": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "precision_grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_error_min",
+        "target_error_max",
+        "points",
+        "representative_error"
+      ],
+      "properties": {
+        "target_error_min": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "target_error_max": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 5
+        },
+        "representative_error": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        }
+      }
+    },
+    "fit_domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_calls",
+        "maximum_calls",
+        "reprepare_call_lower_bound"
+      ],
+      "properties": {
+        "minimum_calls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_calls": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "reprepare_call_lower_bound": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "accuracy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delta",
+        "metric",
+        "success_event"
+      ],
+      "properties": {
+        "delta": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "success_event": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

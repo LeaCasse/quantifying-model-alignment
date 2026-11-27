@@ -1,0 +1,104 @@
+{
+  "candidate_fit_count": 48,
+  "config_fingerprint": "aea5884025f0f7b3",
+  "configuration": {
+    "candidate_depths": [
+      4
+    ],
+    "gauge_amplitude": 3.0,
+    "gauge_width": 0.32,
+    "max_nfev": 220,
+    "minimum_identified_coverage": 0.6,
+    "n_per_split": 41,
+    "n_tasks": 24,
+    "restarts": 2,
+    "teacher_depth": 6,
+    "teacher_scale": 0.65,
+    "validation_target_q90_deg": 20.0
+  },
+  "fingerprint": "02c4402dcadba7a9",
+  "gauge_stress": {
+    "maximum_quotient_axis_drift_deg": 0.0,
+    "maximum_state_equivalence_error": 1.6653345369377348e-16,
+    "median_raw_axis_drift_deg": 81.19613839913268
+  },
+  "implementation_digest": "e913fc4eb3bca467",
+  "median_test_infidelity": 5.48294989073817e-05,
+  "median_test_minus_validation_state_loss": 3.4569490764555826e-06,
+  "median_test_state_loss": 0.0002193179956295268,
+  "methods": {
+    "best_pauli": {
+      "identified_fraction": 1.0,
+      "mean_test_efficiency": 0.8263795671236989,
+      "mean_test_readout_mse": 0.001099833587375334,
+      "median_test_efficiency": 0.8394483553212737,
+      "median_test_readout_mse": 5.805288282433559e-05,
+      "median_test_readout_nrmse": 0.013473345567315794
+    },
+    "fixed_z": {
+      "identified_fraction": 1.0,
+      "mean_test_efficiency": 0.6810506880292567,
+      "mean_test_readout_mse": 0.0017519412262291196,
+      "median_test_efficiency": 0.6857124736578337,
+      "median_test_readout_mse": 7.686655403932536e-05,
+      "median_test_readout_nrmse": 0.0196302543956932
+    },
+    "quotient": {
+      "identified_fraction": 1.0,
+      "mean_test_efficiency": 0.9973852836655159,
+      "mean_test_readout_mse": 0.0009660631961136289,
+      "median_test_efficiency": 0.9985838433377221,
+      "median_test_readout_mse": 8.603611249793145e-05,
+      "median_test_readout_nrmse": 0.015430101300865993
+    },
+    "raw_lift": {
+      "identified_fraction": 1.0,
+      "mean_test_efficiency": 0.9850530720767484,
+      "mean_test_readout_mse": 0.0010104997484832138,
+      "median_test_efficiency": 0.996379641438806,
+      "median_test_readout_mse": 8.646746379779394e-05,
+      "median_test_readout_nrmse": 0.016027153090183165
+    },
+    "raw_lift_gauged": {
+      "identified_fraction": 1.0,
+      "mean_test_efficiency": 0.6862886347077168,
+      "mean_test_readout_mse": 0.0015265149653340667,
+      "median_test_efficiency": 0.6872305626472268,
+      "median_test_readout_mse": 8.359485697597126e-05,
+      "median_test_readout_nrmse": 0.017138420897306397
+    }
+  },
+  "protocol_version": 2,
+  "representative_task": 9,
+  "selected_depth_counts": {
+    "4": 24
+  },
+  "state_fit": {
+    "evaluation_budget_fraction": 0.25,
+    "formal_success_fraction": 0.75,
+    "test_infidelity_q50": 5.48294989073817e-05,
+    "test_loss_maximum": 0.046271879097977094,
+    "test_loss_q50": 0.0002193179956295268,
+    "test_loss_q90": 0.007342818509237312
+  },
+  "thresholds": {
+    "quotient": {
+      "coverage": 1.0,
+      "median_drift_deg": 1.8095507627755574,
+      "q90_drift_deg": 5.755881715079477,
+      "threshold": 0.0
+    },
+    "raw_lift": {
+      "coverage": 1.0,
+      "median_drift_deg": 1.9792499583036105,
+      "q90_drift_deg": 3.9949248213019497,
+      "threshold": 0.0
+    },
+    "raw_lift_gauged": {
+      "coverage": 1.0,
+      "median_drift_deg": 0.11113473851513303,
+      "q90_drift_deg": 0.2440137082289067,
+      "threshold": 0.0
+    }
+  }
+}

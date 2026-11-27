@@ -1,4 +1,6 @@
 {
+  "$schema": "../../schemas/v1/grover-scenario.schema.json",
+  "schema_version": "1.0.0",
   "scenario_id": "asymmetric_oracle_build",
   "description": "Quantum-specific N^1.25 construction cost in a one-shot end-to-end comparison.",
   "quantum": {

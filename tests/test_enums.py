@@ -1,4 +1,4 @@
-from qmaudit.enums import InputType, OracleType, ClaimStatus, EvidenceType
+from qmaudit.enums import ClaimStatus, EvidenceType, InputType, OracleType
 
 
 def test_scientific_enums_coerce_strings():

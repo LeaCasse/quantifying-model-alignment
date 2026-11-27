@@ -1,4 +1,6 @@
 {
+  "$schema": "../../schemas/v1/grover-scenario.schema.json",
+  "schema_version": "1.0.0",
   "scenario_id": "shared_predicate_e2e",
   "description": "Both procedures pay the same N^0.25 predicate-evaluation cost.",
   "quantum": {

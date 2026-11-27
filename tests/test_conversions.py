@@ -12,4 +12,6 @@ def test_quantum_state_to_full_vector_is_lower_bound_edge():
 
 def test_missing_conversion_fails_closed():
     with pytest.raises(ValueError):
-        make_conversion_edge(AlignmentDimension.INPUT, "amplitude_encoded_state", "explicit_classical")
+        make_conversion_edge(
+            AlignmentDimension.INPUT, "amplitude_encoded_state", "explicit_classical"
+        )

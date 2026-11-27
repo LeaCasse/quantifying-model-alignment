@@ -1,0 +1,8 @@
+{
+  "$schema": "../schemas/v1/release.schema.json",
+  "schema_version": "1.0.0",
+  "release_id": "quantifying-model-alignment",
+  "include_qru_case": true,
+  "source_date_epoch": 1700000000,
+  "artifact_url": "https://github.com/LeaCasse/quantifying-model-alignment"
+}

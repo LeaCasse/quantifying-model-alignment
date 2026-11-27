@@ -1,4 +1,6 @@
 {
+  "$schema": "../../schemas/v1/grover-scenario.schema.json",
+  "schema_version": "1.0.0",
   "scenario_id": "amortized_oracle_build",
   "description": "The same quantum-specific N^1.25 construction cost amortized over 256 searches.",
   "quantum": {
@@ -19,6 +21,6 @@
     "query_coefficient": 1.0,
     "query_exponent": 1.0,
     "readout_cost": 0.0,
-    "repetitions": 256
+    "repetitions": 1
   }
 }

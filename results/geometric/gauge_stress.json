@@ -1,0 +1,43 @@
+{
+  "accepted_seed_limits": {
+    "2": 23,
+    "3": 25,
+    "5": 24,
+    "8": 26
+  },
+  "depths": [
+    2,
+    3,
+    5,
+    8
+  ],
+  "fingerprint": "e2e8d7b10fac3831",
+  "gauge_amplitudes": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0
+  ],
+  "implementation_digest": "ceeff35b631e1c18",
+  "invariants": {
+    "constant_z_range": 6.661338147750939e-16,
+    "horizontal_projective_max_error": 6.055845820029937e-06,
+    "max_quotient_axis_drift_degrees": 8.537736462515939e-07,
+    "max_state_equivalence_error": 2.0014830212433605e-16,
+    "physical_speed_density": 0.6136010473465435
+  },
+  "n_per_depth": 24,
+  "n_trajectories": 96,
+  "n_x": 401,
+  "parameter_scale": 0.9,
+  "protocol_version": 1
+}

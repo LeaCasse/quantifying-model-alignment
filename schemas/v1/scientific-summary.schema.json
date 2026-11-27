@@ -1,0 +1,1164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/scientific-summary.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_from",
+    "repository_hashes",
+    "view_payloads",
+    "metadata",
+    "claims",
+    "summary_hash"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.2.0"
+    },
+    "generated_from": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "repository_hashes": {
+      "$ref": "#/$defs/hashMap"
+    },
+    "view_payloads": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "semantic_authority",
+        "views_are_non_semantic_projections",
+        "resource_policy",
+        "baseline_registry",
+        "resource_model_registry"
+      ],
+      "properties": {
+        "semantic_authority": {
+          "const": "scientific_summary.json"
+        },
+        "views_are_non_semantic_projections": {
+          "const": true
+        },
+        "resource_policy": {
+          "$ref": "#/$defs/scalarization"
+        },
+        "baseline_registry": {
+          "type": "object"
+        },
+        "resource_model_registry": {
+          "type": "object"
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "summary_hash": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "$defs": {
+    "positiveNumber": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "nullablePositiveNumber": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/positiveNumber"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "hashMap": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/hash"
+      }
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "L_Pi",
+        "U_Pi",
+        "p",
+        "tau",
+        "proof_level",
+        "target",
+        "relation"
+      ],
+      "properties": {
+        "L_Pi": {
+          "$ref": "#/$defs/nullablePositiveNumber"
+        },
+        "U_Pi": {
+          "$ref": "#/$defs/nullablePositiveNumber"
+        },
+        "p": {
+          "$ref": "#/$defs/nullablePositiveNumber"
+        },
+        "tau": {
+          "enum": [
+            "exact",
+            "upper_bound",
+            "lower_bound",
+            "stylized_estimate",
+            "empirical_estimate",
+            "indeterminate",
+            "undefined"
+          ]
+        },
+        "proof_level": {
+          "enum": [
+            "theorem_exact",
+            "model_exact",
+            "certified_bound",
+            "stylized",
+            "empirical",
+            "qualitative_theorem",
+            "indeterminate",
+            "undefined"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tau": {
+                "const": "exact"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "L_Pi": {
+                "$ref": "#/$defs/positiveNumber"
+              },
+              "U_Pi": {
+                "$ref": "#/$defs/positiveNumber"
+              },
+              "p": {
+                "$ref": "#/$defs/positiveNumber"
+              },
+              "proof_level": {
+                "enum": [
+                  "theorem_exact",
+                  "model_exact"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tau": {
+                "const": "upper_bound"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "L_Pi": {
+                "type": "null"
+              },
+              "U_Pi": {
+                "$ref": "#/$defs/positiveNumber"
+              },
+              "p": {
+                "type": "null"
+              },
+              "proof_level": {
+                "const": "certified_bound"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tau": {
+                "const": "lower_bound"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "L_Pi": {
+                "$ref": "#/$defs/positiveNumber"
+              },
+              "U_Pi": {
+                "type": "null"
+              },
+              "p": {
+                "type": "null"
+              },
+              "proof_level": {
+                "const": "certified_bound"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tau": {
+                "enum": [
+                  "stylized_estimate",
+                  "empirical_estimate"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "L_Pi": {
+                "type": "null"
+              },
+              "U_Pi": {
+                "type": "null"
+              },
+              "p": {
+                "$ref": "#/$defs/positiveNumber"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tau": {
+                "enum": [
+                  "indeterminate",
+                  "undefined"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "L_Pi": {
+                "type": "null"
+              },
+              "U_Pi": {
+                "type": "null"
+              },
+              "p": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "disposition",
+        "admitted",
+        "direct_match",
+        "rejection_dimensions",
+        "repair_ids",
+        "decision",
+        "structured_reasons",
+        "required_conversions",
+        "executed_conversions",
+        "missing_cost_model_ids",
+        "domain_failures",
+        "classical_set_scope"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disposition": {
+          "enum": [
+            "admitted",
+            "rejected",
+            "repairable_not_executed"
+          ]
+        },
+        "admitted": {
+          "type": "boolean"
+        },
+        "direct_match": {
+          "type": "boolean"
+        },
+        "rejection_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "repair_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision": {
+          "enum": [
+            "admitted_direct",
+            "admitted_after_conversion",
+            "rejected"
+          ]
+        },
+        "structured_reasons": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "required_conversions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "executed_conversions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_cost_model_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "domain_failures": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "classical_set_scope": {
+          "enum": [
+            "complete_under_declared_model",
+            "declared_subset",
+            "registry_relative_empty"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "admitted_direct"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "admitted": {
+                "const": true
+              },
+              "direct_match": {
+                "const": true
+              },
+              "executed_conversions": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "admitted_after_conversion"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "admitted": {
+                "const": true
+              },
+              "direct_match": {
+                "const": false
+              },
+              "executed_conversions": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "admitted": {
+                "const": false
+              },
+              "direct_match": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "case_family",
+        "task",
+        "scientific_question",
+        "models",
+        "baseline_set_scope",
+        "baseline_search_coverage",
+        "baseline_registry_id",
+        "problem_size_scope",
+        "alignment_policy",
+        "baseline_search",
+        "lineage",
+        "parameter_scope",
+        "evidence",
+        "semantics",
+        "numeric_series",
+        "diagnostics",
+        "resources",
+        "domain_and_provenance",
+        "claim_hash"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_family": {
+          "enum": [
+            "Grover",
+            "HHL",
+            "Recommendation",
+            "QRU"
+          ]
+        },
+        "task": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "models": {
+          "type": "object",
+          "required": [
+            "quantum",
+            "classical_candidates",
+            "admitted_candidate_ids",
+            "rejected_candidate_ids"
+          ],
+          "properties": {
+            "quantum": {
+              "type": "object"
+            },
+            "classical_candidates": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "admitted_candidate_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "rejected_candidate_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "baseline_set_scope": {
+          "enum": [
+            "complete_under_declared_model",
+            "declared_subset",
+            "empty"
+          ]
+        },
+        "baseline_search_coverage": {
+          "enum": [
+            "complete_under_declared_model",
+            "declared_registry_subset",
+            "registry_relative_empty"
+          ]
+        },
+        "baseline_registry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "problem_size_scope": {
+          "enum": [
+            "analytic",
+            "finite_grid"
+          ]
+        },
+        "alignment_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_search": {
+          "type": "object",
+          "required": [
+            "registry_id",
+            "registry_hash",
+            "query",
+            "retrieved_candidate_ids",
+            "admitted_candidate_ids",
+            "rejected_candidate_ids",
+            "outcomes",
+            "repair_plans",
+            "coverage_status",
+            "completeness_basis"
+          ],
+          "properties": {
+            "registry_id": {
+              "type": "string"
+            },
+            "registry_hash": {
+              "$ref": "#/$defs/hash"
+            },
+            "query": {
+              "type": "object"
+            },
+            "retrieved_candidate_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "admitted_candidate_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "rejected_candidate_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "outcomes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/outcome"
+              }
+            },
+            "repair_plans": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "coverage_status": {
+              "enum": [
+                "complete_under_declared_model",
+                "declared_registry_subset",
+                "registry_relative_empty"
+              ]
+            },
+            "completeness_basis": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "lineage": {
+          "type": "object"
+        },
+        "parameter_scope": {
+          "type": "object"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "finite_declared_set",
+            "global_claim"
+          ],
+          "properties": {
+            "finite_declared_set": {
+              "$ref": "#/$defs/proof"
+            },
+            "global_claim": {
+              "$ref": "#/$defs/proof"
+            }
+          }
+        },
+        "semantics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "finite_status",
+            "asymptotic_status",
+            "claim_status",
+            "certification_direction",
+            "permitted_conclusions"
+          ],
+          "properties": {
+            "finite_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asymptotic_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim_status": {
+              "enum": [
+                "CERTIFIED_EXACT",
+                "CERTIFIED_UPPER_BOUND",
+                "CERTIFIED_LOWER_BOUND",
+                "MODEL_EXACT_DECLARED_SET",
+                "THEOREM_CLASS",
+                "STYLIZED_SCENARIO",
+                "EMPIRICAL_SCENARIO",
+                "INDETERMINATE",
+                "UNDEFINED"
+              ]
+            },
+            "certification_direction": {
+              "enum": [
+                "quantum_certified",
+                "classical_certified",
+                "inconclusive",
+                "undefined",
+                "declared_scenario_only"
+              ]
+            },
+            "permitted_conclusions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "numeric_series": {
+          "type": "object"
+        },
+        "diagnostics": {
+          "type": "object"
+        },
+        "resources": {
+          "type": "object",
+          "required": [
+            "comparison_mode",
+            "scalarization",
+            "accounting"
+          ],
+          "properties": {
+            "comparison_mode": {
+              "enum": [
+                "scalarized",
+                "pareto"
+              ]
+            },
+            "scalarization": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/scalarization"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "accounting": {
+              "$ref": "#/$defs/resourceAccounting"
+            }
+          },
+          "additionalProperties": false
+        },
+        "domain_and_provenance": {
+          "type": "object",
+          "required": [
+            "assumptions",
+            "domains",
+            "citations",
+            "source_hashes"
+          ],
+          "properties": {
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "domains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "citations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source_hashes": {
+              "$ref": "#/$defs/hashMap"
+            }
+          }
+        },
+        "claim_hash": {
+          "$ref": "#/$defs/hash"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "baseline_set_scope": {
+                "const": "empty"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "models": {
+                "properties": {
+                  "admitted_candidate_ids": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "resources": {
+                "properties": {
+                  "comparison_mode": {
+                    "const": "pareto"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "properties": {
+                  "global_claim": {
+                    "properties": {
+                      "tau": {
+                        "enum": [
+                          "undefined",
+                          "indeterminate"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scalarization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "description",
+        "weights",
+        "reference_scales",
+        "units",
+        "formula",
+        "dimensionless_output",
+        "policy_hash"
+      ],
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weights": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "reference_scales": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "units": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "formula": {
+          "const": "sum_r weight_r * resource_r / reference_scale_r"
+        },
+        "dimensionless_output": {
+          "const": true
+        },
+        "policy_hash": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "resourceContractView": {
+      "type": "object",
+      "required": [
+        "cost_model_id",
+        "model_id",
+        "technology_model",
+        "accounting_scope",
+        "certification_ceiling",
+        "units",
+        "value_status",
+        "scalarization_allowed"
+      ],
+      "properties": {
+        "cost_model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "technology_model": {
+          "enum": [
+            "abstract_model",
+            "black_box_oracle",
+            "idealized_sparse_oracle",
+            "idealized_qram",
+            "compiled_qrom",
+            "fault_tolerant_placeholder",
+            "classical_sample_query_structure",
+            "classical_explicit_access",
+            "empirical_state_preparation",
+            "unregistered"
+          ]
+        },
+        "accounting_scope": {
+          "enum": [
+            "abstract",
+            "query_level",
+            "logical_circuit",
+            "end_to_end_model",
+            "empirical_protocol",
+            "undefined"
+          ]
+        },
+        "certification_ceiling": {
+          "enum": [
+            "qualitative_only",
+            "query_level",
+            "logical_circuit",
+            "end_to_end_model",
+            "empirical_only"
+          ]
+        },
+        "units": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "value_status": {
+          "enum": [
+            "declared",
+            "unknown"
+          ]
+        },
+        "scalarization_allowed": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "technology_model": {
+                "const": "idealized_qram"
+              }
+            },
+            "required": [
+              "technology_model"
+            ]
+          },
+          "then": {
+            "properties": {
+              "accounting_scope": {
+                "const": "query_level"
+              },
+              "certification_ceiling": {
+                "const": "query_level"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "technology_model": {
+                "const": "fault_tolerant_placeholder"
+              }
+            },
+            "required": [
+              "technology_model"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value_status": {
+                "const": "unknown"
+              },
+              "scalarization_allowed": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "technology_model": {
+                "const": "compiled_qrom"
+              }
+            },
+            "required": [
+              "technology_model"
+            ]
+          },
+          "then": {
+            "properties": {
+              "accounting_scope": {
+                "const": "logical_circuit"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "technology_model": {
+                "const": "unregistered"
+              }
+            },
+            "required": [
+              "technology_model"
+            ]
+          },
+          "then": {
+            "properties": {
+              "accounting_scope": {
+                "const": "undefined"
+              },
+              "value_status": {
+                "const": "unknown"
+              },
+              "scalarization_allowed": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resourceAccounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registry_id",
+        "quantum_source",
+        "candidate_sources",
+        "aligned_pairs",
+        "idealized_qram_present",
+        "fault_tolerant_placeholder_present",
+        "end_to_end_certification_allowed",
+        "hardware_scalar_cost_certified",
+        "hardware_scalar_cost_reason"
+      ],
+      "properties": {
+        "registry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantum_source": {
+          "$ref": "#/$defs/resourceContractView"
+        },
+        "candidate_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "candidate_id",
+              "admitted",
+              "contract"
+            ],
+            "properties": {
+              "candidate_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "admitted": {
+                "type": "boolean"
+              },
+              "contract": {
+                "$ref": "#/$defs/resourceContractView"
+              }
+            }
+          }
+        },
+        "aligned_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "candidate_id",
+              "quantum",
+              "classical"
+            ],
+            "properties": {
+              "candidate_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantum": {
+                "$ref": "#/$defs/resourceContractView"
+              },
+              "classical": {
+                "$ref": "#/$defs/resourceContractView"
+              }
+            }
+          }
+        },
+        "idealized_qram_present": {
+          "type": "boolean"
+        },
+        "fault_tolerant_placeholder_present": {
+          "type": "boolean"
+        },
+        "end_to_end_certification_allowed": {
+          "type": "boolean"
+        },
+        "hardware_scalar_cost_certified": {
+          "const": false
+        },
+        "hardware_scalar_cost_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "idealized_qram_present": {
+                "const": true
+              }
+            },
+            "required": [
+              "idealized_qram_present"
+            ]
+          },
+          "then": {
+            "properties": {
+              "end_to_end_certification_allowed": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fault_tolerant_placeholder_present": {
+                "const": true
+              }
+            },
+            "required": [
+              "fault_tolerant_placeholder_present"
+            ]
+          },
+          "then": {
+            "properties": {
+              "end_to_end_certification_allowed": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

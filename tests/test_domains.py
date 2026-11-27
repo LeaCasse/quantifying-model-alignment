@@ -1,6 +1,6 @@
 import pytest
 
-from qmaudit.domains import domain_registry_rows, validate_cost_domain
+from qmaudit.domains import validate_cost_domain
 from qmaudit.enums import AccessType, OutputType, ResourceType
 from qmaudit.models import AccuracySpec, ComparisonModel, PreprocessingSpec
 
@@ -27,6 +27,19 @@ def test_grover_invalid_repetition_rejected():
         validate_cost_domain(_model(params={"repetitions": 0}))
 
 
-def test_domain_registry_contains_core_families():
-    families = {row["task_family"] for row in domain_registry_rows()}
-    assert {"Grover", "HHL", "Recommendation"} <= families
+def test_hhl_rejects_subunit_condition_number():
+    model = _model(
+        cost_model_id="hhl_state_proxy",
+        params={"kappa_coefficient": 0.5},
+    )
+    with pytest.raises(ValueError, match="kappa coefficient"):
+        validate_cost_domain(model)
+
+
+def test_recommendation_rejects_invalid_precision():
+    model = _model(
+        cost_model_id="recommendation_structured_quantum",
+        params={"precision": 1.0},
+    )
+    with pytest.raises(ValueError, match="precision epsilon"):
+        validate_cost_domain(model)

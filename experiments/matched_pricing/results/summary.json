@@ -1,0 +1,158 @@
+{
+  "experiment_contract_sha256": "afa585dad1c4a1d16b532f27389b534100243426d69ba36ee76fd63bad658bfe",
+  "benchmark_host": {
+    "machine": "x86_64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "python": "3.13.5",
+    "qiskit": "1.4.6",
+    "python_flint": "0.9.0",
+    "numpy": "2.3.5"
+  },
+  "classical": {
+    "certified_method": {
+      "cells": 128,
+      "price_usd": 0.0946325734940908,
+      "interval_usd": [
+        0.06816669859566202,
+        0.12109844839251956
+      ],
+      "error_upper_usd": 0.026465874898428776,
+      "median_time_s": 0.004226967000022341,
+      "min_time_s": 0.0036360190000550574,
+      "max_time_s": 0.010003280000091763,
+      "time_type": "empirical local CPU timing"
+    },
+    "scipy_quadrature": {
+      "price_usd": 0.09438169169731725,
+      "error_estimate_usd": 1.0847844090268248e-10,
+      "median_time_s": 0.0008490129999927376,
+      "agreement_interval_usd": [
+        0.0943442662047437,
+        0.09442874329495682
+      ],
+      "time_type": "empirical local CPU timing"
+    },
+    "verification_only": {
+      "price_usd": 0.09438650474985026,
+      "interval_usd": [
+        0.0943442662047437,
+        0.09442874329495682
+      ],
+      "cells": 4096
+    }
+  },
+  "same_table_direct_classical_sum": {
+    "terms": 256,
+    "price_interval_usd": [
+      0.09444746079257269,
+      0.09444746079257277
+    ],
+    "scope": "explicit weighted payoff table, preprocessing already accounted"
+  },
+  "quantum_representation": {
+    "slots": 256,
+    "width_in_address_qubits": 8,
+    "price_usd": 0.09444746079257627,
+    "arb_encoded_price_interval_usd": [
+      0.09444746079257269,
+      0.09444746079257277
+    ],
+    "continuum_bias_upper_usd": 0.006472894680967158
+  },
+  "quantum_guarantee_ideal_logical_model": {
+    "estimation_radius_usd": 0.03687201323863784,
+    "median_failure_upper": 0.027637942504880834,
+    "combined_radius_usd_using_full_numeric_allowance": 0.044344907919605,
+    "numerical_allowance_usd": 0.001
+  },
+  "logical_resources": {
+    "logical_qubits": 20,
+    "phase_bits": 11,
+    "shots": 7,
+    "native_gates_per_shot": {
+      "rz": 5386851,
+      "sx": 3740737,
+      "cx": 2970825,
+      "x": 16380,
+      "measure": 11
+    },
+    "asap_depth_per_shot": 11201442,
+    "cx_depth_per_shot": 2751671,
+    "cx_total_all_shots": 20795775,
+    "controlled_grover_iterations_per_shot": 2047,
+    "forward_or_inverse_preparations_total": 28665,
+    "cold_circuit_build_and_compile_cpu_s": 0.3046789010001021,
+    "order_model": "exact for the emitted all-to-all native gate stream, independent shots",
+    "cold_table_build_cpu_s": 0.0075275369999872055
+  },
+  "numerical_compiler_checks": {
+    "max_payoff_preparation_probability_residual": 3.86843335142828e-16,
+    "max_controlled_iterate_state_residual": 8.965066723331254e-14,
+    "literal_small_qae_total_variation": 4.264470720993785e-14,
+    "literal_small_qae_phase_bits": 3,
+    "full_phase_readout_total_variation": 1.199142720189494e-13,
+    "encoded_price_residual_vs_arb_usd": 3.58046925441613e-15
+  },
+  "exploratory_clean_auxiliary": {
+    "logical_resources": {
+      "logical_qubits": 21,
+      "phase_bits": 11,
+      "shots": 7,
+      "native_gates_per_shot": {
+        "rz": 4496406,
+        "sx": 3570836,
+        "cx": 2340349,
+        "x": 16380,
+        "measure": 11
+      },
+      "asap_depth_per_shot": 10171801,
+      "cx_depth_per_shot": 2327942,
+      "cx_total_all_shots": 16382443,
+      "controlled_grover_iterations_per_shot": 2047,
+      "forward_or_inverse_preparations_total": 28665,
+      "cold_circuit_build_and_compile_cpu_s": 0.23631730900012826,
+      "order_model": "exact for the emitted all-to-all native gate stream, independent shots",
+      "cold_table_build_cpu_s": 0.0075275369999872055
+    },
+    "numerical_compiler_checks": {
+      "max_payoff_preparation_probability_residual": 3.86843335142828e-16,
+      "max_controlled_iterate_state_residual": 9.158084996691773e-14,
+      "literal_small_qae_total_variation": 2.3733619236576686e-14,
+      "literal_small_qae_phase_bits": 3,
+      "full_phase_readout_total_variation": 1.199142720189494e-13
+    },
+    "cx_count_reduction_fraction": 0.2122225307784874,
+    "necessary_cx_layer_latency_ns_to_beat_cpu_median": 1.8157527120617014
+  },
+  "ideal_qae_simulation": {
+    "mode": "sampling from the two-eigenphase model of the ideal compiled schedule",
+    "runs": 10000,
+    "price_median_usd": 0.10596171051728476,
+    "price_central_95_percentiles_usd": [
+      0.07423974414186318,
+      0.10596171051728831
+    ],
+    "success_fraction_lower_from_reference_interval": 0.9989,
+    "success_fraction_upper_from_reference_interval": 0.9989,
+    "analytic_single_phase_success_at_actual_amplitude": 0.8412283121131331,
+    "analytic_median_failure_at_reference_interval_endpoints": [
+      0.0008176650166839793,
+      0.0008176650166839793
+    ]
+  },
+  "p6_evidence": {
+    "continuous_task_and_accuracy": "matched in the declared ideal gate model",
+    "classical_accuracy": "deterministic enclosure",
+    "classical_time": "empirical local CPU timing",
+    "quantum_accuracy": "ideal logical theorem with compiler residual checks",
+    "quantum_cost": "exact logical count and dependency depth for emitted gates",
+    "physical_time_ratio": "indeterminate",
+    "physical_time_verdict": "inconclusive"
+  },
+  "clock_sensitivity": {
+    "necessary_cx_layer_latency_ns_to_beat_cpu_median": 1.5361454912387207,
+    "declared_cx_layer_scenario_ns": 1.0,
+    "per_shot_cx_critical_path_floor_s_in_scenario": 0.0027516710000000002,
+    "role": "conditional schedule requirement; CPU median is empirical; no measured QPU"
+  }
+}

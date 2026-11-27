@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/v1/qru.schema.json",
+  "schema_version": "1.0.0",
+  "claim_id": "qru:coherent_interface_repair",
+  "task_id": "signed_downstream_control",
+  "data_files": {
+    "feature_ablation": "results/ablation/features.csv",
+    "geometry_ablation": "results/ablation/geometry.csv",
+    "coherence_ablation": "results/ablation/coherence.csv",
+    "register_tasks": "results/coherent/register_tasks.csv",
+    "interface_summary": "results/coherent/interface_summary.json",
+    "benchmark_summary": "results/geometric/benchmark_summary.json"
+  },
+  "methods": {
+    "coherent": "coherent_qae_sine",
+    "coherent_control": "coherent_qae_tophat",
+    "classical": "measured_sampling"
+  },
+  "precision_grid": {
+    "target_error_min": 0.003,
+    "target_error_max": 0.04,
+    "points": 31,
+    "representative_error": 0.005
+  },
+  "fit_domain": {
+    "minimum_calls": 7,
+    "maximum_calls": 255,
+    "reprepare_call_lower_bound": 1.0
+  },
+  "accuracy": {
+    "delta": 0.2,
+    "metric": "mean_reduced_downstream_infidelity",
+    "success_event": "mean downstream infidelity at most epsilon"
+  }
+}

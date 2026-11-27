@@ -1,0 +1,3 @@
+method,evaluations,invalid_lower,invalid_upper,false_quantum,false_classical,valid_quantum,valid_classical
+precedence minimum,21952,1236,0,192,0,323,2015
+endpoint propagation,21952,0,0,0,0,125,9785

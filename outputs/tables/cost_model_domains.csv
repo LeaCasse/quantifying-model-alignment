@@ -1,6 +1,0 @@
-constraints,cost_model_id,evidence_type,task_family
-N>0; build_coefficient>=0; evaluation_coefficient>0; query_coefficient>0; repetitions>=1,grover_search_cost,exact,Grover
-N>1; 1<=s(N)<=N; kappa(N)>=1; precisions>0; 0<delta<1,hhl_state_proxy|hhl_observable_proxy|hhl_k_entry_proxy,stylized_proxy,HHL
-N explicit classical output entries; no tomography equivalence assumed,hhl_full_output_size_lower_bound,lower_bound,HHL
-sparse SPD matrix; A-norm error; exact-arithmetic CG iteration bound,cg_sparse_spd_upper_bound,upper_bound,HHL
-D>1; 1<=rank(D)<=D; 0<epsilon<1; sample/query access declared,recommendation_structured_quantum|recommendation_structured_classical_sq,stylized_proxy,Recommendation

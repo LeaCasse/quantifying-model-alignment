@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 
-class _StringEnum(str, Enum):
+class _StringEnum(StrEnum):
     @classmethod
     def coerce(cls, value):
         if isinstance(value, cls):
@@ -14,7 +14,9 @@ class _StringEnum(str, Enum):
             return cls(str(value))
         except ValueError as error:
             allowed = ", ".join(item.value for item in cls)
-            raise ValueError(f"Invalid {cls.__name__} value {value!r}; expected one of: {allowed}.") from error
+            raise ValueError(
+                f"Invalid {cls.__name__} value {value!r}; expected one of: {allowed}."
+            ) from error
 
 
 class OutputType(_StringEnum):
@@ -22,6 +24,8 @@ class OutputType(_StringEnum):
     CLASSICAL_INDEX = "classical_index"
     CLASSICAL_SCALAR = "classical_scalar"
     CLASSICAL_VECTOR = "classical_vector"
+    CLASSICAL_VECTOR_K = "classical_vector_k"
+    FULL_CLASSICAL_VECTOR = "full_classical_vector"
     QUANTUM_STATE = "quantum_state"
     SAMPLE = "sample"
     EXPECTATION_VALUE = "expectation_value"
@@ -38,6 +42,7 @@ class AccessType(_StringEnum):
 
 
 class ResourceType(_StringEnum):
+    ABSTRACT_COST = "abstract_cost"
     QUERY = "query"
     GATE = "gate"
     GATES_1Q = "gates_1q"
@@ -143,10 +148,28 @@ class ProblemSizeScope(_StringEnum):
 
 
 class ConversionKind(_StringEnum):
-    IDENTITY = "identity"
-    INPUT = "input"
-    ORACLE = "oracle"
-    OUTPUT = "output"
-    ACCESS = "access"
-    RESOURCE = "resource"
-    ACCURACY = "accuracy"
+    MODEL = "model"
+    RESOURCE_ACCOUNTING = "resource_accounting"
+
+
+class ResourceComparisonMode(_StringEnum):
+    SCALARIZED = "scalarized"
+    PARETO = "pareto"
+
+
+class ParetoRelation(_StringEnum):
+    QUANTUM_DOMINATES = "quantum_dominates"
+    CLASSICAL_DOMINATES = "classical_dominates"
+    EQUAL = "equal"
+    INCOMPARABLE = "incomparable"
+
+
+class ProofLevel(_StringEnum):
+    THEOREM_EXACT = "theorem_exact"
+    MODEL_EXACT = "model_exact"
+    CERTIFIED_BOUND = "certified_bound"
+    STYLIZED = "stylized"
+    EMPIRICAL = "empirical"
+    QUALITATIVE_THEOREM = "qualitative_theorem"
+    INDETERMINATE = "indeterminate"
+    UNDEFINED = "undefined"

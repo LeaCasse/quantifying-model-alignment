@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/dashboard-data.schema.json",
+  "title": "Offline model-alignment dashboard projection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "release",
+    "families",
+    "dimensions",
+    "claims",
+    "dimension_activity",
+    "dashboard_hash"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "dashboard_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_id",
+        "source_date_epoch",
+        "scientific_summary_hash",
+        "claim_count",
+        "candidate_certificate_count",
+        "offline",
+        "semantic_authority"
+      ],
+      "properties": {
+        "release_id": {"type": "string", "minLength": 1},
+        "source_date_epoch": {"type": "integer", "minimum": 0},
+        "scientific_summary_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "claim_count": {"const": 14},
+        "candidate_certificate_count": {"const": 43},
+        "offline": {"const": true},
+        "semantic_authority": {"const": "outputs/release/scientific_summary.json"}
+      }
+    },
+    "families": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "claim_count"],
+        "properties": {
+          "id": {"enum": ["grover", "hhl", "recommendation", "qru"]},
+          "label": {"type": "string"},
+          "claim_count": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {"enum": ["input", "oracle", "output", "access", "preprocessing", "resources", "accuracy"]},
+      "minItems": 7,
+      "maxItems": 7,
+      "uniqueItems": true
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {"$ref": "#/$defs/claim"}
+    },
+    "dimension_activity": {
+      "type": "array",
+      "minItems": 98,
+      "maxItems": 98,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim_id", "dimension", "state"],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "dimension": {"type": "string"},
+          "state": {"enum": ["not_computed", "inactive", "active_zero", "active_nonzero"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nullableNumber": {"type": ["number", "null"]},
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tau", "L", "U", "p", "level", "relation", "target"],
+      "properties": {
+        "tau": {"enum": ["exact", "upper_bound", "lower_bound", "stylized_estimate", "empirical_estimate", "undefined", "indeterminate"]},
+        "L": {"$ref": "#/$defs/nullableNumber"},
+        "U": {"$ref": "#/$defs/nullableNumber"},
+        "p": {"$ref": "#/$defs/nullableNumber"},
+        "level": {"type": "string"},
+        "relation": {"type": "string"},
+        "target": {"type": "string"}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "task", "input", "oracle", "output", "access", "cost_model", "resources", "accuracy"],
+      "properties": {
+        "id": {"type": "string"},
+        "task": {"type": "string"},
+        "input": {"type": "string"},
+        "oracle": {"type": "string"},
+        "output": {"type": "string"},
+        "access": {"type": "string"},
+        "cost_model": {"type": "string"},
+        "resources": {"type": "array", "items": {"type": "string"}},
+        "accuracy": {"type": "object"}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "family", "question", "task", "scope", "status", "proof", "representative", "series", "candidates", "sensitivity", "resources", "conclusions", "claim_hash"],
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string"},
+        "family": {"enum": ["Grover", "HHL", "Recommendation", "QRU"]},
+        "question": {"type": "string"},
+        "task": {"type": "string"},
+        "scope": {"enum": ["complete_under_declared_model", "declared_subset", "empty"]},
+        "status": {"type": "object"},
+        "proof": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["global", "finite"],
+          "properties": {
+            "global": {"$ref": "#/$defs/proof"},
+            "finite": {"$ref": "#/$defs/proof"}
+          }
+        },
+        "representative": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["problem_size", "native_ratio", "aligned_ratio", "minimizing_baseline"],
+          "properties": {
+            "problem_size": {"$ref": "#/$defs/nullableNumber"},
+            "native_ratio": {"$ref": "#/$defs/nullableNumber"},
+            "aligned_ratio": {"$ref": "#/$defs/nullableNumber"},
+            "minimizing_baseline": {"type": ["string", "null"]}
+          }
+        },
+        "series": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["problem_sizes", "native_ratio", "aligned_ratio"],
+          "properties": {
+            "problem_sizes": {"type": "array", "items": {"type": "number"}},
+            "native_ratio": {"type": "array", "items": {"$ref": "#/$defs/nullableNumber"}},
+            "aligned_ratio": {"type": "array", "items": {"$ref": "#/$defs/nullableNumber"}}
+          }
+        },
+        "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+        "sensitivity": {"$ref": "#/$defs/sensitivity"},
+        "resources": {"type": "object"},
+        "conclusions": {"type": "array", "items": {"type": "string"}},
+        "claim_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "decision", "admitted", "direct_match", "pairwise_evidence", "pairwise_ratio", "model", "reasons", "required_conversions", "executed_conversions", "missing_cost_models", "domain_failures", "classical_set_scope", "repair_ids", "alignment"],
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string"},
+        "decision": {"enum": ["admitted_direct", "admitted_after_conversion", "rejected"]},
+        "admitted": {"type": "boolean"},
+        "direct_match": {"type": "boolean"},
+        "pairwise_evidence": {"type": "string"},
+        "pairwise_ratio": {"$ref": "#/$defs/nullableNumber"},
+        "model": {"$ref": "#/$defs/model"},
+        "reasons": {"type": "array", "items": {"type": "object"}},
+        "required_conversions": {"type": "array", "items": {"type": "string"}},
+        "executed_conversions": {"type": "array", "items": {"type": "string"}},
+        "missing_cost_models": {"type": "array", "items": {"type": "string"}},
+        "domain_failures": {"type": "array", "items": {"type": "object"}},
+        "classical_set_scope": {"type": "string"},
+        "repair_ids": {"type": "array", "items": {"type": "string"}},
+        "alignment": {"type": ["object", "null"]}
+      }
+    },
+    "sensitivity": {
+      "type": "object",
+      "required": ["status", "diagnostic_only", "factors", "coalitions"],
+      "properties": {
+        "status": {"type": "string"},
+        "diagnostic_only": {"const": true},
+        "factors": {"type": "array", "items": {"type": "object"}},
+        "coalitions": {"type": "array", "items": {"type": "object"}}
+      }
+    }
+  }
+}

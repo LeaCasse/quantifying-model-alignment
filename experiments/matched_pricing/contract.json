@@ -1,0 +1,61 @@
+{
+  "contract": "Three-date, one-asset autocallable with annual barrier observations",
+  "source": "Chakrabarti et al. 2021, Algorithm A.1 (payoff inspiration); P6 single-asset parameters",
+  "market": {
+    "initial_price": 1.0,
+    "annual_rate": 0.03,
+    "annual_volatility": 0.25,
+    "observation_years": [
+      1,
+      2,
+      3
+    ]
+  },
+  "payoff": {
+    "autocall_price": 1.1,
+    "annual_coupon_step_usd": 2.0,
+    "knock_in_price": 0.7,
+    "put_strike": 1.0,
+    "put_notional_usd": 18.0,
+    "normalization_floor_usd": -18.0,
+    "normalization_ceiling_usd": 6.0
+  },
+  "workload": {
+    "prices": 1,
+    "initial_state": "public market and contract parameters only",
+    "charges": "construct numerical inputs, compile or evaluate, execute, and return one scalar"
+  },
+  "target": {
+    "absolute_error_usd": 0.048,
+    "max_failure_probability": 0.05,
+    "quantum_representation_usd": 0.01,
+    "quantum_estimation_usd": 0.037,
+    "numerical_and_implementation_usd": 0.001
+  },
+  "conditional_rule": {
+    "central_log_price_range": [
+      -1.75,
+      1.75
+    ],
+    "uniform_intervals_before_inserting_barrier_and_call": 252,
+    "max_abs_conditional_curvature_usd": 800,
+    "tail_representative_payoff_usd": 0.0,
+    "classical_certified_uniform_intervals": 124,
+    "verification_uniform_intervals": 4092
+  },
+  "validation": {
+    "qae_small_phase_bits": 3,
+    "simulated_replicates": 10000,
+    "simulation_seed": 17401,
+    "transpilation_seed": 31,
+    "cpu_repeats": 31,
+    "conditional_quadrature_tolerance": 1e-10,
+    "clock_scenario_two_qubit_ns": 1.0
+  },
+  "logical_basis": [
+    "rz",
+    "sx",
+    "x",
+    "cx"
+  ]
+}

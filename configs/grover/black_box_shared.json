@@ -1,4 +1,6 @@
 {
+  "$schema": "../../schemas/v1/grover-scenario.schema.json",
+  "schema_version": "1.0.0",
   "scenario_id": "black_box_shared",
   "description": "Native unit-cost shared black-box predicate.",
   "quantum": {

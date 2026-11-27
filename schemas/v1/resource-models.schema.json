@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/resource-models.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "registry_id",
+    "resource_models"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/v1/resource-models.schema.json"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource_models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resource_model_id",
+          "cost_model_ids",
+          "technology_model",
+          "accounting_scope",
+          "certification_ceiling",
+          "units",
+          "build_cost_treatment",
+          "memory_cost_treatment",
+          "value_status",
+          "scalarization_allowed",
+          "assumptions"
+        ],
+        "properties": {
+          "resource_model_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cost_model_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "technology_model": {
+            "enum": [
+              "abstract_model",
+              "black_box_oracle",
+              "idealized_sparse_oracle",
+              "idealized_qram",
+              "compiled_qrom",
+              "fault_tolerant_placeholder",
+              "classical_sample_query_structure",
+              "classical_explicit_access",
+              "empirical_state_preparation"
+            ]
+          },
+          "accounting_scope": {
+            "enum": [
+              "abstract",
+              "query_level",
+              "logical_circuit",
+              "end_to_end_model",
+              "empirical_protocol"
+            ]
+          },
+          "certification_ceiling": {
+            "enum": [
+              "qualitative_only",
+              "query_level",
+              "logical_circuit",
+              "end_to_end_model",
+              "empirical_only"
+            ]
+          },
+          "units": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "build_cost_treatment": {
+            "enum": [
+              "not_applicable",
+              "included",
+              "amortized",
+              "excluded_supplied",
+              "claim_dependent_explicit",
+              "unknown"
+            ]
+          },
+          "memory_cost_treatment": {
+            "enum": [
+              "not_applicable",
+              "included",
+              "amortized",
+              "excluded_supplied",
+              "claim_dependent_explicit",
+              "unknown"
+            ]
+          },
+          "value_status": {
+            "enum": [
+              "declared",
+              "unknown"
+            ]
+          },
+          "scalarization_allowed": {
+            "type": "boolean"
+          },
+          "assumptions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "technology_model": {
+                  "const": "idealized_qram"
+                }
+              },
+              "required": [
+                "technology_model"
+              ]
+            },
+            "then": {
+              "properties": {
+                "accounting_scope": {
+                  "const": "query_level"
+                },
+                "certification_ceiling": {
+                  "const": "query_level"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "technology_model": {
+                  "const": "compiled_qrom"
+                }
+              },
+              "required": [
+                "technology_model"
+              ]
+            },
+            "then": {
+              "properties": {
+                "accounting_scope": {
+                  "const": "logical_circuit"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "technology_model": {
+                  "const": "fault_tolerant_placeholder"
+                }
+              },
+              "required": [
+                "technology_model"
+              ]
+            },
+            "then": {
+              "properties": {
+                "value_status": {
+                  "const": "unknown"
+                },
+                "scalarization_allowed": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

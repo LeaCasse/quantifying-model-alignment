@@ -1,5 +1,0 @@
-asymptotic_status,case,description,evidence_type,gamma_c,gamma_difference,gamma_q,output_model,policy,scenario_id
-classical_advantage,Grover amortized_oracle_build,The same quantum-specific N^1.25 construction cost amortized over 256 searches.,exact,1.0,-0.25,1.25,classical_index,bilateral_end_to_end,amortized_oracle_build
-classical_advantage,Grover asymmetric_oracle_build,Quantum-specific N^1.25 construction cost in a one-shot end-to-end comparison.,exact,1.0,-0.25,1.25,classical_index,bilateral_end_to_end,asymmetric_oracle_build
-quantum_advantage,Grover black_box_shared,Native unit-cost shared black-box predicate.,exact,1.0,0.5,0.5,classical_index,bilateral_end_to_end,black_box_shared
-quantum_advantage,Grover shared_predicate_e2e,Both procedures pay the same N^0.25 predicate-evaluation cost.,exact,1.25,0.5,0.75,classical_index,bilateral_end_to_end,shared_predicate_e2e

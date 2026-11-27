@@ -1,17 +1,14 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from typing import Callable, Mapping
 
 import numpy as np
 
-from .enums import EvidenceType
-from .models import ComparisonModel
-from .domains import validate_cost_domain
 from .costs import (
     GroverCostParameters,
     HHLCostParameters,
-    bounded_observable_shots,
+    RecommendationCostParameters,
     conjugate_gradient_upper_bound,
     dense_direct_solver_proxy,
     grover_bilateral_cost,
@@ -20,10 +17,12 @@ from .costs import (
     hhl_observable_estimation_proxy,
     hhl_state_preparation_proxy,
     low_rank_sample_query_proxy,
-    RecommendationCostParameters,
-    recommendation_structured_cost,
     recommendation_explicit_access_cost,
+    recommendation_structured_cost,
 )
+from .domains import validate_cost_domain
+from .enums import EvidenceType
+from .models import ComparisonModel
 
 
 @dataclass(frozen=True)
@@ -81,24 +80,43 @@ class CostRegistry:
         return tuple(sorted(self._evaluators))
 
 
-def _parameter(model: ComparisonModel, name: str, default: float) -> float:
-    return float(model.parameters.get(name, default))
-
-
 def build_default_cost_registry() -> CostRegistry:
     registry = CostRegistry()
 
+    def grover_native_quantum_query(model: ComparisonModel, sizes: np.ndarray) -> CostEvaluation:
+        return CostEvaluation(
+            model_id=model.model_id,
+            cost_model_id=model.cost_model_id,
+            values=np.sqrt(sizes),
+            evidence_type=EvidenceType.EXACT,
+            expression="sqrt(N)",
+            assumptions=("Unit-cost phase-oracle query model.",),
+            citations=model.citations,
+            parameters=dict(model.parameters),
+        )
+
+    def grover_native_classical_query(model: ComparisonModel, sizes: np.ndarray) -> CostEvaluation:
+        return CostEvaluation(
+            model_id=model.model_id,
+            cost_model_id=model.cost_model_id,
+            values=sizes,
+            evidence_type=EvidenceType.EXACT,
+            expression="N",
+            assumptions=("Worst-case unit-cost predicate-query model.",),
+            citations=model.citations,
+            parameters=dict(model.parameters),
+        )
 
     def grover_search_cost(model: ComparisonModel, sizes: np.ndarray) -> CostEvaluation:
         parameters = GroverCostParameters(
-            build_coefficient=_parameter(model, "build_coefficient", 0.0),
-            build_exponent=_parameter(model, "build_exponent", 0.0),
-            evaluation_coefficient=_parameter(model, "evaluation_coefficient", 1.0),
-            evaluation_exponent=_parameter(model, "evaluation_exponent", 0.0),
-            query_coefficient=_parameter(model, "query_coefficient", 1.0),
-            query_exponent=_parameter(model, "query_exponent", 0.5),
-            readout_cost=_parameter(model, "readout_cost", 0.0),
-            repetitions=int(_parameter(model, "repetitions", 1.0)),
+            build_coefficient=model.parameter("build_coefficient", 0.0),
+            build_exponent=model.parameter("build_exponent", 0.0),
+            evaluation_coefficient=model.parameter("evaluation_coefficient", 1.0),
+            evaluation_exponent=model.parameter("evaluation_exponent", 0.0),
+            query_coefficient=model.parameter("query_coefficient", 1.0),
+            query_exponent=model.parameter("query_exponent", 0.5),
+            readout_cost=model.parameter("readout_cost", 0.0),
+            repetitions=int(model.parameter("repetitions", 1.0)),
         )
         values = grover_bilateral_cost(sizes, parameters)
         expression = "B(N)/K + c*N^q*e*N^alpha + R"
@@ -124,15 +142,15 @@ def build_default_cost_registry() -> CostRegistry:
 
     def _hhl_parameters(model: ComparisonModel) -> HHLCostParameters:
         return HHLCostParameters(
-            sparsity_coefficient=_parameter(model, "sparsity_coefficient", 1.0),
-            sparsity_exponent=_parameter(model, "sparsity_exponent", 0.0),
-            kappa_coefficient=_parameter(model, "kappa_coefficient", 1.0),
-            kappa_exponent=_parameter(model, "kappa_exponent", 0.0),
-            state_precision=_parameter(model, "state_precision", model.accuracy.epsilon),
-            output_precision=_parameter(model, "output_precision", model.accuracy.epsilon),
-            failure_probability=_parameter(model, "failure_probability", model.accuracy.delta),
-            entries_coefficient=_parameter(model, "entries_coefficient", 1.0),
-            entries_exponent=_parameter(model, "entries_exponent", 0.0),
+            sparsity_coefficient=model.parameter("sparsity_coefficient", 1.0),
+            sparsity_exponent=model.parameter("sparsity_exponent", 0.0),
+            kappa_coefficient=model.parameter("kappa_coefficient", 1.0),
+            kappa_exponent=model.parameter("kappa_exponent", 0.0),
+            state_precision=model.parameter("state_precision", model.accuracy.epsilon),
+            output_precision=model.parameter("output_precision", model.accuracy.epsilon),
+            failure_probability=model.parameter("failure_probability", model.accuracy.delta),
+            entries_coefficient=model.parameter("entries_coefficient", 1.0),
+            entries_exponent=model.parameter("entries_exponent", 0.0),
         )
 
     def _hhl_eval(model: ComparisonModel, sizes: np.ndarray, kind: str) -> CostEvaluation:
@@ -154,7 +172,9 @@ def build_default_cost_registry() -> CostRegistry:
             values = hhl_k_entry_recovery_proxy(sizes, params)
             evidence = EvidenceType.STYLIZED_PROXY
             expression = "C_state*k(N)*ceil(2*log(2/delta)/epsilon_out^2)"
-            assumptions = ("One bounded-estimation budget per requested entry; amplitude/sign recovery is abstracted.",)
+            assumptions = (
+                "One bounded-estimation budget per requested entry; amplitude/sign recovery is abstracted.",
+            )
         elif kind == "full":
             values = hhl_full_output_size_lower_bound(sizes, params)
             evidence = EvidenceType.LOWER_BOUND
@@ -180,41 +200,65 @@ def build_default_cost_registry() -> CostRegistry:
         elif kind.startswith("sq"):
             multiplier = 1.0
             if kind == "sq_k":
-                multiplier = params.entries_coefficient*np.power(sizes, params.entries_exponent)
+                multiplier = params.entries_coefficient * np.power(sizes, params.entries_exponent)
             elif kind == "sq_full":
                 multiplier = sizes
             values = low_rank_sample_query_proxy(
-                sizes, params,
-                rank_coefficient=_parameter(model, "rank_coefficient", 4.0),
-                rank_exponent=_parameter(model, "rank_exponent", 0.0),
+                sizes,
+                params,
+                rank_coefficient=model.parameter("rank_coefficient", 4.0),
+                rank_exponent=model.parameter("rank_exponent", 0.0),
                 output_multiplier=multiplier,
             )
             evidence = EvidenceType.STYLIZED_PROXY
             expression = "polylog(N)*poly(rank,kappa,1/epsilon)*output_multiplier"
-            assumptions = ("Low-rank sample/query proxy; exact polynomial depends on the selected theorem.",)
+            if kind == "sq_sample":
+                assumptions = (
+                    "Low-rank sample/query proxy for one sample from an approximate normalized solution.",
+                    "This is a state-like classical interface, not a classical quantum-state output.",
+                )
+            else:
+                assumptions = (
+                    "Low-rank sample/query proxy; exact polynomial depends on the selected theorem.",
+                )
         else:
             raise ValueError(kind)
         return CostEvaluation(
-            model_id=model.model_id, cost_model_id=model.cost_model_id, values=values,
-            evidence_type=evidence, expression=expression, assumptions=assumptions,
-            citations=model.citations, parameters=dict(model.parameters),
+            model_id=model.model_id,
+            cost_model_id=model.cost_model_id,
+            values=values,
+            evidence_type=evidence,
+            expression=expression,
+            assumptions=assumptions,
+            citations=model.citations,
+            parameters=dict(model.parameters),
         )
 
-
-    def _recommendation_parameters(model: ComparisonModel) -> RecommendationCostParameters:
+    def _recommendation_parameters(
+        model: ComparisonModel,
+    ) -> RecommendationCostParameters:
         return RecommendationCostParameters(
-            rank_coefficient=_parameter(model, "rank_coefficient", 2.0),
-            rank_exponent=_parameter(model, "rank_exponent", 0.0),
-            precision=_parameter(model, "precision", model.accuracy.epsilon),
-            run_coefficient=_parameter(model, "run_coefficient", 1.0),
-            log_power=_parameter(model, "log_power", 2.0),
-            rank_power=_parameter(model, "rank_power", 2.0),
-            precision_power=_parameter(model, "precision_power", 1.0),
-            dimension_power=_parameter(model, "dimension_power", 0.0),
-            build_coefficient=_parameter(model, "build_coefficient", 0.0),
-            build_exponent=_parameter(model, "build_exponent", 1.0),
-            build_log_power=_parameter(model, "build_log_power", 1.0),
-            repetitions=int(_parameter(model, "repetitions", 1.0)),
+            rank_coefficient=model.parameter("rank_coefficient", 2.0),
+            rank_exponent=model.parameter("rank_exponent", 0.0),
+            precision=model.parameter("precision", model.accuracy.epsilon),
+            precision_exponent=model.parameter(
+                "precision_exponent", model.accuracy.epsilon_exponent
+            ),
+            kappa_coefficient=model.parameter("kappa_coefficient", 1.0),
+            kappa_exponent=model.parameter("kappa_exponent", 0.0),
+            norm_ratio_coefficient=model.parameter("norm_ratio_coefficient", 1.0),
+            norm_ratio_exponent=model.parameter("norm_ratio_exponent", 0.0),
+            run_coefficient=model.parameter("run_coefficient", 1.0),
+            log_power=model.parameter("log_power", 2.0),
+            rank_power=model.parameter("rank_power", 2.0),
+            precision_power=model.parameter("precision_power", 1.0),
+            kappa_power=model.parameter("kappa_power", 0.0),
+            norm_ratio_power=model.parameter("norm_ratio_power", 0.0),
+            dimension_power=model.parameter("dimension_power", 0.0),
+            build_coefficient=model.parameter("build_coefficient", 0.0),
+            build_exponent=model.parameter("build_exponent", 1.0),
+            build_log_power=model.parameter("build_log_power", 1.0),
+            repetitions=int(model.parameter("repetitions", 1.0)),
         )
 
     def recommendation_structured(model: ComparisonModel, sizes: np.ndarray) -> CostEvaluation:
@@ -225,9 +269,7 @@ def build_default_cost_registry() -> CostRegistry:
             cost_model_id=model.cost_model_id,
             values=values,
             evidence_type=EvidenceType.STYLIZED_PROXY,
-            expression=(
-                "B(N)/K + a*N^d*log2(N)^l*r(N)^p*epsilon^(-e)"
-            ),
+            expression=("B(N)/K + a*N^d*log2(N)^l*r(N)^p*epsilon^(-e)*kappa(N)^c*nu(N)^u"),
             assumptions=(
                 "Theorem-class structured-access proxy; polynomial rank and precision exponents are declared parameters.",
                 "The ambient-dimension dependence follows the polylogarithmic result class, not an exact theorem transcription.",
@@ -237,8 +279,8 @@ def build_default_cost_registry() -> CostRegistry:
         )
 
     def recommendation_explicit(model: ComparisonModel, sizes: np.ndarray) -> CostEvaluation:
-        coefficient = _parameter(model, "coefficient", 1.0)
-        exponent = _parameter(model, "dimension_power", 1.0)
+        coefficient = model.parameter("coefficient", 1.0)
+        exponent = model.parameter("dimension_power", 1.0)
         values = recommendation_explicit_access_cost(
             sizes, coefficient=coefficient, dimension_power=exponent
         )
@@ -255,6 +297,27 @@ def build_default_cost_registry() -> CostRegistry:
             parameters=dict(model.parameters),
         )
 
+    def qru_empirical_precision(model: ComparisonModel, sizes: np.ndarray) -> CostEvaluation:
+        coefficient = model.parameter("cost_coefficient", 1.0)
+        exponent = model.parameter("precision_exponent", 1.0)
+        additive = model.parameter("additive_calls", 0.0)
+        values = coefficient * np.power(sizes, exponent) + additive
+        return CostEvaluation(
+            model_id=model.model_id,
+            cost_model_id=model.cost_model_id,
+            values=values,
+            evidence_type=EvidenceType.EMPIRICAL,
+            expression="a*(1/epsilon)^b + c",
+            assumptions=(
+                "Power-law interpolation is fitted only on the committed matched-call ablation domain.",
+                "The fit is an empirical resource model, not an asymptotic query-complexity theorem.",
+            ),
+            citations=model.citations,
+            parameters=dict(model.parameters),
+        )
+
+    registry.register("grover_native_quantum_query", grover_native_quantum_query)
+    registry.register("grover_native_classical_query", grover_native_classical_query)
     registry.register("grover_search_cost", grover_search_cost)
     registry.register("hhl_state_proxy", lambda m, n: _hhl_eval(m, n, "state"))
     registry.register("hhl_state_proxy+full_output", lambda m, n: _hhl_eval(m, n, "full"))
@@ -263,10 +326,16 @@ def build_default_cost_registry() -> CostRegistry:
     registry.register("hhl_full_output_size_lower_bound", lambda m, n: _hhl_eval(m, n, "full"))
     registry.register("dense_solver_proxy", lambda m, n: _hhl_eval(m, n, "dense"))
     registry.register("cg_sparse_spd_upper_bound", lambda m, n: _hhl_eval(m, n, "cg"))
+    registry.register(
+        "low_rank_sq_solution_sample_proxy", lambda m, n: _hhl_eval(m, n, "sq_sample")
+    )
     registry.register("low_rank_sq_scalar_proxy", lambda m, n: _hhl_eval(m, n, "sq_scalar"))
     registry.register("low_rank_sq_k_entry_proxy", lambda m, n: _hhl_eval(m, n, "sq_k"))
     registry.register("low_rank_sq_full_proxy", lambda m, n: _hhl_eval(m, n, "sq_full"))
     registry.register("recommendation_quantum_structured_proxy", recommendation_structured)
     registry.register("recommendation_classical_sq_proxy", recommendation_structured)
     registry.register("recommendation_classical_explicit_proxy", recommendation_explicit)
+    registry.register("qru_coherent_precision_empirical", qru_empirical_precision)
+    registry.register("qru_measured_sampling_native", qru_empirical_precision)
+    registry.register("qru_measured_reprepare_empirical", qru_empirical_precision)
     return registry

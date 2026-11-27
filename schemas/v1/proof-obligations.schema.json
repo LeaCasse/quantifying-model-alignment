@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "proof-obligations.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "alignment_soundness",
+    "hhl_total_interval_gate",
+    "qru_axis_orientation",
+    "qru_coherent_tail_bounds",
+    "summary"
+  ],
+  "properties": {
+    "alignment_soundness": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id", "candidate_id", "native_ratio", "transported_ratio",
+          "aligned_ratio", "transport_relative_residual", "certification_ceiling", "passed"
+        ],
+        "properties": {
+          "claim_id": {"type": "string", "minLength": 1},
+          "candidate_id": {"type": "string", "minLength": 1},
+          "native_ratio": {"$ref": "#/$defs/positiveSeries"},
+          "transported_ratio": {"$ref": "#/$defs/positiveSeries"},
+          "aligned_ratio": {"$ref": "#/$defs/positiveSeries"},
+          "transport_relative_residual": {"type": "number", "minimum": 0},
+          "pairwise_ratio_relative_residual": {"type": "number", "minimum": 0},
+          "certification_ceiling": {
+            "enum": ["qualitative_only", "query_level", "logical_circuit", "end_to_end_model", "empirical_only"]
+          },
+          "passed": {"const": true}
+        }
+      }
+    },
+    "hhl_total_interval_gate": {
+      "type": "object",
+      "required": ["claim_id", "promotable_component_count", "global_tau", "passed"],
+      "properties": {
+        "claim_id": {"const": "hhl:full_vector"},
+        "promotable_component_count": {"const": 0},
+        "global_tau": {"const": "indeterminate"},
+        "passed": {"const": true}
+      }
+    },
+    "qru_axis_orientation": {
+      "type": "object",
+      "required": ["oriented_axis", "pivot_index", "pivot_margin", "locally_stable", "quotient_eigengap"],
+      "properties": {
+        "oriented_axis": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": {"type": "number"}
+        },
+        "pivot_index": {"type": "integer", "minimum": 0, "maximum": 2},
+        "pivot_margin": {"type": "number", "minimum": 0},
+        "locally_stable": {"const": true},
+        "quotient_eigengap": {"type": "number", "exclusiveMinimum": 0},
+        "gauge_axis_drift_deg": {"type": "number", "minimum": 0}
+      }
+    },
+    "qru_coherent_tail_bounds": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["probability", "tail_weight", "theorem_bound", "rms_branch_operator_error", "passed"],
+        "properties": {
+          "probability": {"type": "number", "minimum": 0, "maximum": 1},
+          "tail_weight": {"type": "number", "minimum": 0, "maximum": 1},
+          "theorem_bound": {"type": "number", "minimum": 0},
+          "rms_branch_operator_error": {"type": "number", "minimum": 0},
+          "passed": {"const": true}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["alignment_certificate_count", "maximum_transport_relative_residual", "qru_tail_grid_count"],
+      "properties": {
+        "alignment_certificate_count": {"type": "integer", "minimum": 1},
+        "maximum_transport_relative_residual": {"type": "number", "minimum": 0},
+        "qru_tail_grid_count": {"type": "integer", "minimum": 1}
+      }
+    }
+  },
+  "$defs": {
+    "positiveSeries": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "number", "exclusiveMinimum": 0}
+    }
+  }
+}

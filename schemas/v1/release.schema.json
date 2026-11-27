@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/release.schema.json",
+  "title": "QMAudit release configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "release_id",
+    "artifact_url",
+    "include_qru_case",
+    "source_date_epoch"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/v1/release.schema.json"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "release_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "include_qru_case": {
+      "const": true
+    },
+    "source_date_epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "artifact_url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    }
+  }
+}

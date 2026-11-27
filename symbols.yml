@@ -1,7 +1,8 @@
 - symbol: M
-  latex: M
+  latex: \mathcal{M}
   meaning: comparison model
   type: tuple
+  paper: true
 - symbol: T
   latex: T
   meaning: task
@@ -30,55 +31,116 @@
   latex: R
   meaning: resource accounting
   type: model component
-- symbol: epsilon
-  latex: \varepsilon
-  meaning: accuracy tolerance
-  type: scalar
-- symbol: delta
-  latex: \delta
-  meaning: failure probability
-  type: scalar
-- symbol: A_Pi
-  latex: \mathfrak{A}_{\Pi}
-  meaning: policy-indexed alignment operator
-  type: operator
-- symbol: Delta_Q
-  latex: \Delta_Q^\Pi
-  meaning: quantum joint alignment penalty
+- symbol: Q
+  latex: \mathcal{Q}
+  meaning: accuracy contract
+  type: model component
+- symbol: Pi
+  latex: \Pi
+  meaning: alignment policy
+  type: policy
+  paper: true
+- symbol: R_C
+  latex: \mathcal{R}_C
+  meaning: declared classical baseline registry
+  type: finite set
+- symbol: q
+  latex: q(\mathcal{M}_Q,\Pi)
+  meaning: baseline-registry query
+  type: search operator
+- symbol: Claim
+  latex: \mathfrak{C}
+  meaning: canonical scientific claim
+  type: record
+  paper: true
+- symbol: Claim_lineage
+  latex: \mathfrak{C}_0\rightarrow\mathfrak{C}'
+  meaning: native-to-derived claim lineage
+  type: relation
+- symbol: E
+  latex: E=(L,U,p,\tau)
+  meaning: proof interval
+  type: evidence
+  paper: true
+- symbol: Delta_jt
+  latex: \Delta_{j,t}
+  meaning: cost factor at executed step t
   type: ratio
-- symbol: Delta_C
-  latex: \Delta_C^\Pi
-  meaning: classical joint alignment penalty
-  type: ratio
-- symbol: rho
-  latex: \rho_{k|S}
-  meaning: signed conditional fragility
+- symbol: rho_t
+  latex: \rho_t
+  meaning: ordered log penalty
   type: log-ratio
-- symbol: Adv_native
-  latex: \mathrm{Adv}_{\mathrm{native}}
-  meaning: native quantum/classical advantage ratio
+  paper: true
+- symbol: Adv_0
+  latex: \mathrm{Adv}_{0}
+  meaning: native classical-to-quantum cost ratio
   type: ratio
 - symbol: Adv_Pi
   latex: \mathrm{Adv}_{\Pi}
-  meaning: aligned pairwise advantage ratio
+  meaning: aligned pairwise cost ratio
   type: ratio
-- symbol: RAA_Pi
-  latex: \mathrm{RAA}_{\Pi}
-  meaning: global robust aligned advantage
-  type: infimum
-- symbol: RAAhat_Pi
-  latex: \widehat{\mathrm{RAA}}_{\Pi}
-  meaning: declared-set robust aligned advantage
-  type: finite minimum
+  paper: true
 - symbol: Surv_Pi
   latex: \mathrm{Surv}_{\Pi}
   meaning: survival factor
   type: ratio
+  paper: true
+- symbol: RAA_Pi
+  latex: \mathrm{RAA}_{\Pi}
+  meaning: global robust aligned advantage
+  type: infimum
+  paper: true
+- symbol: RAAhat_Pi
+  latex: \widehat{\mathrm{RAA}}_{\Pi}
+  meaning: declared-set aligned advantage
+  type: finite minimum
 - symbol: L_Pi
   latex: L_{\Pi}
-  meaning: lower certificate bound
+  meaning: certified global lower bound
   type: bound
 - symbol: U_Pi
   latex: U_{\Pi}
-  meaning: declared-set upper bound
+  meaning: certified global upper bound
   type: bound
+- symbol: kappa
+  latex: \kappa
+  meaning: dimensionless condition number
+  type: parameter
+- symbol: nu
+  latex: \nu=\lVert A\rVert_F/\lVert A\rVert
+  meaning: dimensionless Frobenius-to-spectral norm ratio
+  type: parameter
+- symbol: U_qru
+  latex: U_{\mathrm{QRU}}(x)
+  meaning: single-qubit re-uploading unitary
+  type: unitary
+- symbol: n_star
+  latex: \mathbf n_\star
+  meaning: quotient-invariant signed readout axis
+  type: unit vector
+- symbol: z_n
+  latex: z_{\mathbf n_\star}(x)
+  meaning: signed QRU coordinate along the selected axis
+  type: scalar
+- symbol: r_b
+  latex: r_b(x)
+  meaning: b-bit signed fixed-point register value
+  type: discrete scalar
+- symbol: D_anf
+  latex: D_{\mathrm{ANF}}
+  meaning: exact reversible algebraic-normal-form decoder
+  type: unitary
+- symbol: N_choi
+  latex: \mathcal N_{\mathrm{Choi}}
+  meaning: Choi-state negativity used as a channel-coherence witness
+  type: diagnostic
+- symbol: rho_conditional
+  latex: \rho_{k\mid S}
+  meaning: conditional log penalty
+  type: log-ratio
+  paper: true
+- symbol: OS_k
+  latex: OS_k
+  meaning: order/context spread
+  type: sensitivity
+  paper: true

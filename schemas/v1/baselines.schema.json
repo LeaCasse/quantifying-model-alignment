@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/baselines.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "registry_id",
+    "baselines"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../schemas/v1/baselines.schema.json"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baselines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "baseline_id",
+          "case_family",
+          "query_tasks",
+          "input_type",
+          "oracle_type",
+          "output_type",
+          "access_type",
+          "cost_model_id",
+          "resource_types",
+          "assumptions",
+          "citations",
+          "tags"
+        ],
+        "properties": {
+          "baseline_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_family": {
+            "enum": [
+              "Grover",
+              "HHL",
+              "Recommendation",
+              "QRU"
+            ]
+          },
+          "query_tasks": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "input_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "oracle_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "output_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "access_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cost_model_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resource_types": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "tags": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

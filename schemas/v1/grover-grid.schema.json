@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qmaudit/schemas/v1/grover-grid.schema.json",
+  "title": "Grover grid configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "audit_log2_min", "audit_log2_max", "audit_points", "figure_log2_max", "figure_points", "preimage_example_log2_N"],
+  "properties": {
+    "$schema": {"const": "../schemas/v1/grover-grid.schema.json"},
+    "schema_version": {"const": "1.0.0"},
+    "audit_log2_min": {"type": "integer", "minimum": 1},
+    "audit_log2_max": {"type": "integer", "minimum": 2},
+    "audit_points": {"type": "integer", "minimum": 3},
+    "figure_log2_max": {"type": "integer", "minimum": 2},
+    "figure_points": {"type": "integer", "minimum": 3},
+    "preimage_example_log2_N": {"type": "integer", "minimum": 1}
+  },
+  "allOf": [
+    {"if": {"properties": {"audit_log2_min": {"type": "integer"}, "audit_log2_max": {"type": "integer"}}}, "then": {"properties": {"audit_log2_max": {"exclusiveMinimum": 1}}}}
+  ]
+}

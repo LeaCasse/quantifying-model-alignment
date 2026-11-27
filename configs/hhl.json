@@ -1,4 +1,6 @@
 {
+  "$schema": "../schemas/v1/hhl.schema.json",
+  "schema_version": "1.0.0",
   "N_min_exp": 4,
   "N_max_exp": 20,
   "num_points": 180,
@@ -8,7 +10,6 @@
   "sparsity_coefficient": 4.0,
   "sparsity_exponent": 0.0,
   "default_kappa_exponent": 0.25,
-  "kappa_regimes": [0.0, 0.25, 0.5],
   "entries_coefficient": 1.0,
   "entries_exponent": 0.5,
   "rank_coefficient": 4.0,

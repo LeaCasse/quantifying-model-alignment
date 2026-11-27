@@ -24,7 +24,9 @@ def model(cost_model_id: str) -> ComparisonModel:
 
 
 def test_registry_evaluates_with_provenance():
-    result = build_default_cost_registry().evaluate(model("hhl_state_proxy"), np.array([16.0, 32.0]))
+    result = build_default_cost_registry().evaluate(
+        model("hhl_state_proxy"), np.array([16.0, 32.0])
+    )
     assert result.values.shape == (2,)
     assert result.evidence_type.value == "stylized_proxy"
     assert result.expression
@@ -37,8 +39,26 @@ def test_registry_rejects_unknown_model():
 
 def test_registry_rejects_shape_change():
     registry = CostRegistry()
-    registry.register("bad", lambda m, n: __import__("qmaudit").CostEvaluation(
-        m.model_id, m.cost_model_id, np.array([1.0]), __import__("qmaudit").EvidenceType.EXACT, "1", (), (), {}
-    ))
+    registry.register(
+        "bad",
+        lambda m, n: __import__("qmaudit").CostEvaluation(
+            m.model_id,
+            m.cost_model_id,
+            np.array([1.0]),
+            __import__("qmaudit").EvidenceType.EXACT,
+            "1",
+            (),
+            (),
+            {},
+        ),
+    )
     with pytest.raises(ValueError):
         registry.evaluate(model("bad"), np.array([2.0, 4.0]))
+
+
+def test_registry_exposes_state_like_classical_solution_sampler():
+    result = build_default_cost_registry().evaluate(
+        model("low_rank_sq_solution_sample_proxy"), np.array([16.0, 32.0])
+    )
+    assert result.evidence_type.value == "stylized_proxy"
+    assert "state-like classical interface" in " ".join(result.assumptions)
