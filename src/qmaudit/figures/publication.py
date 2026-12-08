@@ -11,6 +11,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import TwoSlopeNorm
+from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter, ScalarFormatter
 
 from ..project import ProjectPaths
@@ -75,7 +76,7 @@ def _evidence(data, destination):
     ax.spines.left.set_visible(False)
     ax.tick_params(axis="y", length=0, pad=2)
 
-    _panel(bx, "b", "Known-truth stress test")
+    _panel(bx, "b", "Verdicts on a controlled grid")
     metrics = (
         ("false_quantum", "Wrong\nquantum", RED),
         ("valid_quantum", "Correct\nquantum", TEAL),
@@ -105,13 +106,18 @@ def _evidence(data, destination):
                 fontsize=7,
                 color=INK,
             )
-    bx.plot([], [], "s", color=GREY, mfc="white", label="Precedence rule")
-    bx.plot([], [], "s", color=GREY, label="Endpoint rule")
     bx.set(ylim=(0, 11300), ylabel="Number of cases", yticks=(0, 5000, 10000))
     bx.set_xticks(range(len(metrics)), [label for _, label, _ in metrics])
     bx.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{int(x):,}"))
     bx.grid(axis="y", alpha=0.2)
-    bx.legend(loc="upper left", fontsize=7)
+    bx.legend(
+        handles=[
+            Patch(facecolor="white", edgecolor=GREY, hatch="////", label="Pooled reports"),
+            Patch(facecolor=GREY, edgecolor=GREY, label="Separate bounds"),
+        ],
+        loc="upper left",
+        fontsize=7,
+    )
     _save(fig, destination, "publication_evidence")
 
 
