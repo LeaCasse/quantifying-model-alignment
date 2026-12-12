@@ -1,0 +1,5 @@
+*.json text eol=lf
+*.csv -text
+*.ipynb text eol=lf
+*.qpy binary
+*.zip binary

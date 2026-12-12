@@ -33,6 +33,9 @@ def _panel(ax, key, title):
 
 
 def _save(fig, destination, name):
+    if destination is None:
+        plt.close(fig)
+        return fig
     fig.savefig(
         destination / f"{name}.pdf",
         metadata={"CreationDate": None, "ModDate": None, "Creator": "P6"},
@@ -47,7 +50,7 @@ def _evidence(data, destination):
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(6.1, 2.42), layout="constrained")
     _panel(ax, "a", "Mixed evidence")
     ax.set(xlim=(0.45, 1.91), ylim=(-0.55, 2.55), xlabel="Classical / quantum cost")
-    ax.axvline(1, ls="--", color=GREY, lw=0.9)
+    ax.axvline(1, ymax=0.89, ls="--", color=GREY, lw=0.9)
     ax.set_yticks([0, 1, 2], ["Minimum", "Baseline B", "Baseline A"])
     for y, endpoint, direction, color in (
         (2, 1.2, 0.55, BLUE),
@@ -69,7 +72,7 @@ def _evidence(data, destination):
             ha="left" if direction < endpoint else "right",
         )
     ax.scatter(
-        [0.8, 1.6, 0.8], [2, 1, 0], marker="D", s=17, c=INK, zorder=3, label="One compatible truth"
+        [0.8, 1.6, 0.8], [2, 1, 0], marker="D", s=17, c=INK, zorder=3, label="One possible pair"
     )
     ax.legend(loc="upper center", bbox_to_anchor=(0.49, 1.02), fontsize=6.5)
     ax.grid(axis="x", alpha=0.23)
@@ -118,7 +121,7 @@ def _evidence(data, destination):
         loc="upper left",
         fontsize=7,
     )
-    _save(fig, destination, "publication_evidence")
+    return _save(fig, destination, "publication_evidence")
 
 
 def _grover(data, destination):
@@ -174,7 +177,7 @@ def _grover(data, destination):
     )
     bx.yaxis.set_major_formatter(ScalarFormatter())
     bx.minorticks_off()
-    for i, offset in [(2, (0, 10)), (3, (0, -17))]:
+    for i, offset in [(2, (11, 9)), (3, (-6, -16))]:
         bx.annotate(
             f"{ratios[i]:.4f}",
             (epochs[i], ratios[i]),
@@ -184,7 +187,7 @@ def _grover(data, destination):
             fontsize=7,
         )
     bx.grid(axis="y", alpha=0.22)
-    _save(fig, destination, "publication_grover")
+    return _save(fig, destination, "publication_grover")
 
 
 def _channel(pilot, destination):
@@ -244,7 +247,7 @@ def _channel(pilot, destination):
     bx.set(xlabel="Output address", ylabel="Probability", xticks=basis, ylim=(0, 0.41))
     bx.grid(axis="y", alpha=0.22)
     bx.legend(loc="upper center", fontsize=6.6, facecolor="white", frameon=True)
-    _save(fig, destination, "publication_channel")
+    return _save(fig, destination, "publication_channel")
 
 
 def _pricing(data, destination):
@@ -289,7 +292,7 @@ def _pricing(data, destination):
     bx.set(xlabel="Log-price cells", ylabel="Interval radius / payoff span")
     bx.grid(alpha=0.2)
     bx.legend(fontsize=7)
-    _save(fig, destination, "publication_pricing")
+    return _save(fig, destination, "publication_pricing")
 
 
 def _matched_pricing(experiment, destination):
@@ -310,26 +313,41 @@ def _matched_pricing(experiment, destination):
         bias + estimation + reserve, ideal["combined_radius_usd_using_full_numeric_allowance"]
     )
 
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(6.35, 2.63), layout="constrained")
-    _panel(ax, "a", "Matched price accuracy")
-    ax.barh(1, classical["error_upper_usd"], height=0.34, color=TEAL)
-    ax.barh(0, bias, height=0.34, color="#9bbdd1", label="Representation")
-    ax.barh(0, estimation, left=bias, height=0.34, color=BLUE, label="QAE estimation")
-    ax.barh(
-        0,
-        reserve,
-        left=bias + estimation,
-        height=0.34,
-        color="white",
-        edgecolor=GREY,
-        hatch="////",
-        linewidth=0.65,
-        label="Numerical allowance",
+    fig = plt.figure(figsize=(6.45, 3.75), layout="constrained")
+    grid = fig.add_gridspec(2, 2, height_ratios=[2.5, 1.05])
+    ax, bx, cx = (
+        fig.add_subplot(grid[0, 0]),
+        fig.add_subplot(grid[0, 1]),
+        fig.add_subplot(grid[1, :]),
     )
+    _panel(ax, "a", "Matched price accuracy")
+    window = json.loads((experiment.parent / "contract_checks/results/window.json").read_text())
+    if window["source_sha256"] != result["experiment_contract_sha256"]:
+        raise ValueError("Check pricing contract for randomized readout")
+    one = 24 * np.pi / 2 ** window["bits"]
+    assert bias + one + reserve <= window["certificate"]["price_radius_upper"] < target
+    assert (
+        window["certificate"]["success_floor"] >= 1 - contract["target"]["max_failure_probability"]
+    )
+    ax.barh(2, classical["error_upper_usd"], height=0.49, color=TEAL)
+    for y, cost in [(1, estimation), (0, one)]:
+        ax.barh(y, bias, height=0.49, color="#9bbdd1", label="Representation" if y else None)
+        ax.barh(y, cost, left=bias, height=0.49, color=BLUE, label="QAE estimation" if y else None)
+        ax.barh(
+            y,
+            reserve,
+            left=bias + cost,
+            height=0.49,
+            color="white",
+            edgecolor=GREY,
+            hatch="////",
+            linewidth=0.65,
+            label="Numerical allowance" if y else None,
+        )
     ax.axvline(target, color=GREY, lw=0.9, ls="--")
     ax.annotate(
         f"Target ${target:.3f}",
-        (target, 1.45),
+        (target, 2.45),
         xytext=(-4, 1),
         textcoords="offset points",
         ha="right",
@@ -337,11 +355,11 @@ def _matched_pricing(experiment, destination):
         fontsize=7,
     )
     ax.set(
-        yticks=[0, 1],
-        yticklabels=["Ideal QAE", "Classical"],
+        yticks=[0, 1, 2],
+        yticklabels=["1 shot", "7 shots", "Classical"],
         xlabel="Absolute price-error bound (USD)",
         xlim=(0, 0.0525),
-        ylim=(-0.47, 1.78),
+        ylim=(-0.54, 2.95),
         xticks=(0, 0.01, 0.02, 0.03, 0.04, 0.05),
     )
     ax.tick_params(axis="y", length=0)
@@ -378,17 +396,44 @@ def _matched_pricing(experiment, destination):
         xticks=(0, 1, 2, 3),
         yticks=(0, 2, 4, 6, 8),
     )
-    bx.text(0.09, 0.96, "Lines: CX-only time floors", transform=bx.transAxes, va="top", fontsize=7)
+    bx.text(0.09, 0.96, "CX layers only", transform=bx.transAxes, va="top", fontsize=7)
     bx.grid(alpha=0.2)
     bx.legend(loc="upper left", ncols=2, bbox_to_anchor=(0, -0.25), fontsize=6.9)
-    _save(fig, destination, "publication_matched_pricing")
+    snapshot = json.loads((experiment.parent / "contract_checks/results/routing.json").read_text())
+    _panel(cx, "c", "Routed circuits on a Brisbane snapshot (model, one shot)")
+    for i, (entry, suffix, color) in enumerate(
+        zip(snapshot["schedules"], ["", "_clean"], [BLUE, RED], strict=True)
+    ):
+        for kind, name in [
+            ("blocks", "compiled_blocks" + suffix + ".qpy"),
+            ("schedule", "execution_schedule" + suffix + ".json"),
+        ]:
+            if hashlib.sha256((data / name).read_bytes()).hexdigest() != entry[kind + "_sha256"]:
+                raise ValueError("Recompute routing for the supplied circuits")
+        t = entry["modeled_seconds_per_shot"]
+        cx.barh(1 - i, t, color=color, height=0.51)
+        cx.text(t + 0.16, 1 - i, f"{t:.2f} s", va="center", fontsize=8)
+    cx.set(
+        yticks=[0, 1],
+        yticklabels=["21 qubits", "20 qubits"],
+        xlim=(0, 14),
+        xticks=range(0, 15, 2),
+        xlabel="Nominal duration along gate dependencies (s)",
+        ylim=(-0.55, 1.55),
+    )
+    cx.tick_params(axis="y", length=0)
+    cx.grid(axis="x", alpha=0.18)
+    return _save(fig, destination, "publication_matched_pricing")
 
 
-def render_publication_figures(project: ProjectPaths) -> None:
+def render_publication_figures(project: ProjectPaths, *, preview: bool = False):
+    """Return figures in memory for notebooks or write vector PDFs."""
     experiments = project.root / "experiments"
     data = experiments / "aligned_evidence" / "results"
     pilot = experiments / "coherent_score_oracle" / "results"
-    project.figures.mkdir(parents=True, exist_ok=True)
+    destination = None if preview else project.figures
+    if destination is not None:
+        destination.mkdir(parents=True, exist_ok=True)
     settings = {
         "font.family": "DejaVu Sans",
         "font.size": 8,
@@ -406,11 +451,13 @@ def render_publication_figures(project: ProjectPaths) -> None:
         "pdf.fonttype": 42,
     }
     with mpl.rc_context(settings):
-        _evidence(data, project.figures)
-        _grover(data, project.figures)
-        _channel(pilot, project.figures)
-        _pricing(data, project.figures)
-        _matched_pricing(experiments / "matched_pricing", project.figures)
+        return {
+            "evidence": _evidence(data, destination),
+            "grover": _grover(data, destination),
+            "channel": _channel(pilot, destination),
+            "pricing": _pricing(data, destination),
+            "matched_pricing": _matched_pricing(experiments / "matched_pricing", destination),
+        }
 
 
 if __name__ == "__main__":

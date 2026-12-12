@@ -61,6 +61,7 @@ def _publication_values(project: ProjectPaths) -> list[dict[str, Any]]:
             "claim_id": "",
         }
 
+    decisions = int(endpoint["valid_classical"]) + int(endpoint["valid_quantum"])
     counts = (
         ("EvidenceCases", endpoint, "evaluations"),
         ("PrecedenceWrongQuantum", old, "false_quantum"),
@@ -72,6 +73,13 @@ def _publication_values(project: ProjectPaths) -> list[dict[str, Any]]:
         *(
             value(name, int(row[key]), f"{int(row[key]):,}", stress_path, f"{row['method']}/{key}")
             for name, row, key in counts
+        ),
+        value(
+            "EndpointDecisions",
+            decisions,
+            f"{decisions:,}",
+            stress_path,
+            "endpoint propagation/valid_classical+valid_quantum",
         ),
         value("WorkloadParity", parity, f"{parity:.2f}", parity_path, "distinct_solves_per_epoch"),
         *(
@@ -126,6 +134,8 @@ def _matched_pricing_values(project: ProjectPaths) -> list[dict[str, Any]]:
         ("PriceCleanQubits", f"{clean}/logical_qubits", "integer"),
         ("PricePlainCX", f"{quantum}/cx_total_all_shots", "integer"),
         ("PriceCleanCX", f"{clean}/cx_total_all_shots", "integer"),
+        ("PriceSetupMs", f"{clean}/cold_table_build_cpu_s", "milliseconds"),
+        ("PriceCompileMs", f"{clean}/cold_circuit_build_and_compile_cpu_s", "milliseconds"),
         ("PriceCleanDepth", f"{clean}/cx_depth_per_shot", "integer"),
         ("PriceCXReduction", "exploratory_clean_auxiliary/cx_count_reduction_fraction", "percent"),
         (
@@ -556,6 +566,77 @@ def generate_scientific_macros(project: ProjectPaths, configs: ConfigRegistry) -
         },
     ]
     values.extend(_publication_values(project))
+    for file, specs in {
+        "simon": [
+            ("SimonFloor", "bounds/classical_floor", ",d"),
+            ("SimonShots", "bounds/ideal_shots", "d"),
+            ("SimonSplit", "cpu/split/calls", ",d"),
+            ("SimonSplitMs", "cpu/split/median_ms", ".2f"),
+            ("SimonFastMs", "cpu/affine/median_ms", ".3f"),
+            ("SimonUpper", "cpu/affine/iid_median_upper_ms", "ceil3"),
+            ("SimonRatioUpper", "timing/ratio_upper_iid", "ceil3"),
+            ("SimonCriticalGap", "cpu/affine/iid_median_upper_ms", "gap"),
+            ("SimonHits", "ideal/success", ",d"),
+            ("SimonTrials", "ideal/groups", ",d"),
+            ("MiniIdeal", "mini/ideal/success", ",d"),
+            ("MiniNoise", "mini/snapshot/success", ",d"),
+            ("SimonGap", "timing/serial_gap_only_ms", ".2f"),
+            ("SimonShotTime", "timing/model_one_shot_us", ".2f"),
+        ],
+        "parity_budget": [("ParityRivals", "proof/rivals", ",d")],
+        "public_replay": [
+            ("OsakaTail", "sensitivity/raw_p", ".4e"),
+            ("ArchiveFiles", "stats/simple/files", "d"),
+            ("ArchivePass", "stats/simple/enough/243", "d"),
+            ("ArchiveFail", "stats/simple/impossible", "d"),
+            ("OsakaTrue", "sensitivity/record/violations", "d"),
+            ("OsakaRival", "sensitivity/record/rival_violations", "d"),
+        ],
+        "dense_budget": [("DenseMinimum", "interval/1", "d")],
+        "window": [
+            ("WindowAtPrice", "points/table/taper", ".4f"),
+            ("TaperClean", "resources/1/gates/cx", ",d"),
+            ("TaperPlain", "resources/0/gates/cx", ",d"),
+            ("TaperExtra", "resources/1/added_cx", "d"),
+            ("TaperHits", "hits", ",d"),
+            ("TaperRadius", "certificate/price_radius_upper", ".5f"),
+        ],
+        "fault_tolerant": [
+            ("FtPlainSpace", "runs/2/frontier/0/physical", ",d"),
+            ("FtCleanSpace", "runs/6/frontier/1/physical", ",d"),
+        ],
+        "routing": [
+            ("RoutePlain", "schedules/0/modeled_seconds_per_shot", ".2f"),
+            ("RouteClean", "schedules/1/modeled_seconds_per_shot", ".2f"),
+            ("RouteCount", "schedules/1/ecr_per_shot", ",d"),
+        ],
+        "audit": [("LoadCount", "output/loader_gates/cx", "d")],
+    }.items():
+        source = f"experiments/contract_checks/results/{file}.json"
+        data = json.loads((project.root / source).read_text())
+        for name, path, style in specs:
+            value = data
+            for key in path.split("/"):
+                value = value[int(key)] if isinstance(value, list) else value[key]
+            latex = (
+                f"{math.ceil(1000 * value) / 1000:.3f}"
+                if style in {"ceil3", "gap"}
+                else format(value, style)
+            )
+            if style.endswith("e") and "e" in latex:
+                mantissa, exp = latex.split("e")
+                latex = rf"{mantissa}\times 10^{{{int(exp)}}}"
+            if style == "gap":
+                latex = f"{math.ceil(1000 * value) / 25:.2f}"
+            values.append(
+                {
+                    "macro": name,
+                    "raw": value,
+                    "latex": latex,
+                    "source": f"{source}#/{path}",
+                    "claim_id": "",
+                }
+            )
     lines = ["% Generated by qmaudit; do not edit."] + [
         _macro(item["macro"], item["latex"]) for item in values
     ]

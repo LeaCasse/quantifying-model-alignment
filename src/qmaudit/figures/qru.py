@@ -64,15 +64,15 @@ def _feature_panel(axis: plt.Axes, rows: list[dict[str, object]]) -> None:
     twin.set_ylabel("High-frequency fidelity", color=QMA_ACCENT)
     twin.tick_params(axis="y", colors=QMA_ACCENT)
     twin.spines["top"].set_visible(False)
-    axis.text(0.02, 0.96, "(a)", transform=axis.transAxes, va="top", fontweight="bold")
+    axis.set_title("(a) Repeated encoding", loc="left", fontsize=10, fontweight="bold", pad=6)
     axis.text(
-        0.97,
-        0.72,
-        "capacity recovered\nwith fixed parameter budget",
+        0.045,
+        0.58,
+        "Fixed number of\ntrainable parameters",
         transform=axis.transAxes,
-        ha="right",
+        ha="left",
         va="top",
-        fontsize=7.2,
+        fontsize=8,
     )
 
 
@@ -111,9 +111,9 @@ def _geometry_panel(axis: plt.Axes, rows: list[dict[str, object]]) -> None:
     axis.set_xlabel("Injected gauge amplitude")
     axis.set_ylabel("Median axis drift (deg)")
     axis.set_yscale("symlog", linthresh=0.05)
-    axis.legend(frameon=False, fontsize=6.8, loc="upper left")
+    axis.legend(frameon=False, fontsize=7.6, loc="center left")
     _style_axis(axis)
-    axis.text(0.02, 0.96, "(b)", transform=axis.transAxes, va="top", fontweight="bold")
+    axis.set_title("(b) Readout stability", loc="left", fontsize=10, fontweight="bold", pad=6)
     axis.text(
         0.98,
         0.08,
@@ -144,13 +144,13 @@ def _register_panel(axis: plt.Axes, rows: list[dict[str, object]]) -> None:
     axis.set_xlabel("Phase-estimation bits")
     axis.set_ylabel("Mean error")
     axis.set_xticks(bits)
-    axis.legend(frameon=False, fontsize=6.8)
+    axis.legend(frameon=False, fontsize=7.6, loc="lower left")
     _style_axis(axis)
-    axis.text(0.02, 0.96, "(c)", transform=axis.transAxes, va="top", fontweight="bold")
+    axis.set_title("(c) Sources of error", loc="left", fontsize=10, fontweight="bold", pad=6)
     axis.text(
         0.98,
-        0.08,
-        "axis error floors precision;\nregister error decays with bits",
+        0.74,
+        "Axis error persists\nas register error falls",
         transform=axis.transAxes,
         ha="right",
         va="bottom",
@@ -205,9 +205,9 @@ def _precision_panel(
     axis.set_yscale("log")
     axis.set_xlabel("State-preparation calls")
     axis.set_ylabel("Reduced downstream infidelity")
-    axis.legend(frameon=False, fontsize=6.5, loc="lower left")
+    axis.legend(frameon=False, fontsize=7.6, loc="lower left")
     _style_axis(axis)
-    axis.text(0.02, 0.96, "(d)", transform=axis.transAxes, va="top", fontweight="bold")
+    axis.set_title("(d) Cost at fixed error", loc="left", fontsize=10, fontweight="bold", pad=6)
 
 
 def render_qru_evidence_figure(project: ProjectPaths, destination: Path | None = None) -> None:
@@ -225,6 +225,6 @@ def render_qru_evidence_figure(project: ProjectPaths, destination: Path | None =
     _geometry_panel(axes[0, 1], geometry)
     _register_panel(axes[1, 0], register)
     _precision_panel(axes[1, 1], precision, methods)
-    figure.subplots_adjust(left=0.075, right=0.93, bottom=0.09, top=0.985, hspace=0.37, wspace=0.36)
+    figure.subplots_adjust(left=0.075, right=0.93, bottom=0.09, top=0.96, hspace=0.46, wspace=0.38)
     save_pdf(figure, destination or project.figures / "qru_alignment_evidence.pdf")
     plt.close(figure)

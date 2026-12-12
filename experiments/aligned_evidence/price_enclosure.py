@@ -199,6 +199,14 @@ def enclosure_experiment(out):
             }
         )
 
+    plot_enclosure(out, rows)
+    write_csv(out / "price_enclosure.csv", rows)
+    write_csv(out / "price_mc.csv", simulations)
+    write_csv(out / "price_quadrature.csv", quadrature)
+    return rows, simulations, quadrature
+
+
+def plot_enclosure(out, rows):
     fig, ax = plt.subplots(figsize=(8.4, 3.5), layout="constrained")
     ax.loglog(
         [r["price_cells"] for r in rows],
@@ -213,10 +221,6 @@ def enclosure_experiment(out):
     ax.legend(frameon=False)
     fig.savefig(out / "price_enclosure.png", dpi=155)
     plt.close(fig)
-    write_csv(out / "price_enclosure.csv", rows)
-    write_csv(out / "price_mc.csv", simulations)
-    write_csv(out / "price_quadrature.csv", quadrature)
-    return rows, simulations, quadrature
 
 
 if __name__ == "__main__":

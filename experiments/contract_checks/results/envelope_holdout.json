@@ -1,0 +1,13 @@
+{
+  "possible": [
+    "27",
+    "81",
+    "243"
+  ],
+  "guaranteed": [
+    "81",
+    "243"
+  ],
+  "minimum_lower": 27,
+  "minimum_upper": 81
+}

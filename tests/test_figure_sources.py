@@ -40,6 +40,8 @@ def test_canonical_paper_figures_are_vector_and_auditable():
         ),
         "publication_matched_pricing.pdf": (
             "experiments/matched_pricing/contract.json",
+            "experiments/contract_checks/results/routing.json",
+            "experiments/contract_checks/results/window.json",
             "experiments/matched_pricing/results/summary.json",
             "experiments/matched_pricing/results/cpu_timings.csv",
         ),
@@ -104,10 +106,13 @@ def test_workflow_figure_contains_audit_and_constructive_repair_semantics():
         "broad family search",
         "admit or reject",
         "cost and error transport",
-        "failure modes and calibrated cases",
+        "what changes the comparison?",
         "construction / oracle",
         "output / utility",
         "access / resources",
-        "constructive closure",
+        "example of a coherent output",
+        "signed coherent register",
+        "uncomputation",
+        "of a later gate",
     ):
         assert required in source

@@ -12,10 +12,8 @@ outputs/
 paper/
 experiments/*/results/*.png
 experiments/*/results/*.pdf
-experiments/*/results/*.qpy
+runs/
 experiments/matched_pricing/results/compiled_*.json
 experiments/matched_pricing/results/circuit_block_resources.csv
-experiments/matched_pricing/results/simulated_qae.csv
-experiments/matched_pricing/results/execution_schedule*.json
 
 results/*/cache/

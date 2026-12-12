@@ -90,7 +90,10 @@ def build_project(root: str | Path) -> ProjectPaths:
         generated,
         paper_artifacts=project.paper_artifacts(),
         source_assets=(
-            tuple(sorted((project.root / "results").rglob("*.csv")))
+            tuple(sorted((project.root / "experiments/contract_checks/results").glob("*")))
+            + tuple(sorted((project.root / "experiments/contract_checks/robertson").glob("*")))
+            + tuple(sorted((project.root / "experiments/aligned_evidence/reference").glob("*.csv")))
+            + tuple(sorted((project.root / "results").rglob("*.csv")))
             + tuple(sorted((project.root / "results").rglob("*.json")))
             + tuple(
                 sorted((project.root / "experiments" / "matched_pricing" / "results").glob("*"))
@@ -115,6 +118,7 @@ def build_project(root: str | Path) -> ProjectPaths:
             / "aligned_evidence"
             / "results"
             / "workload_crossover.json",
+            *sorted((project.root / "experiments/contract_checks").glob("*.py")),
             project.root / "scripts" / "run_all.py",
             *sorted((project.root / "src" / "qmaudit").rglob("*.py")),
             *sorted((project.root / "src" / "qru_registerization").rglob("*.py")),

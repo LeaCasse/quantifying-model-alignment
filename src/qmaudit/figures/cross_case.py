@@ -367,8 +367,8 @@ def _plot_cross_case_audit(claims: dict[str, dict[str, Any]], path: Path) -> Non
     figure, (evidence_axis, penalty_axis) = plt.subplots(
         1,
         2,
-        figsize=(10.7, 6.5),
-        gridspec_kw={"width_ratios": [1.48, 1.02], "wspace": 0.30},
+        figsize=(11.25, 6.0),
+        gridspec_kw={"width_ratios": [1.48, 1.02], "wspace": 0.49},
     )
     _plot_evidence(evidence_axis, rows)
     _plot_conditional_penalty(penalty_axis, rows)
@@ -499,7 +499,7 @@ def _plot_cross_case_audit(claims: dict[str, dict[str, Any]], path: Path) -> Non
         columnspacing=0.65,
     )
 
-    figure.subplots_adjust(left=0.225, right=0.985, top=0.955, bottom=0.19)
+    figure.subplots_adjust(left=0.175, right=0.985, top=0.955, bottom=0.19)
     save_pdf(figure, path)
     plt.close(figure)
 

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "quantifying-model-alignment"
 version = "2.0.0"
-description = "Executable model alignment and coherent interface repair for quantum pipelines"
+description = "Compare classical and quantum costs for a common task, output and accuracy"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "numpy==2.3.5",
@@ -20,6 +20,13 @@ dependencies = [
 
 [project.optional-dependencies]
 notebook = ["ipykernel>=6,<8"]
+replay = [
+    "qiskit-aer==0.17.2",
+    "qiskit-ibm-runtime==0.37.0",
+    "qdk==1.35.0",
+    "pyqir==0.12.8",
+    "pandas==2.3.3",
+]
 dev = ["pytest==9.0.2", "ruff==0.15.21"]
 
 [project.scripts]

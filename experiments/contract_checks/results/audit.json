@@ -1,0 +1,95 @@
+{
+  "output": {
+    "terms": 256,
+    "weighted_sum_usd": 0.09444746079257274,
+    "flag_check_usd": 0.09444746079257627,
+    "state_l2_residual": 5.736333682569204e-14,
+    "loader_qubits": 9,
+    "loader_gates": {
+      "rz": 985,
+      "sx": 846,
+      "cx": 503,
+      "x": 4
+    },
+    "incremental_cx_from_live_state": 0,
+    "delivery": {
+      "scalar_from_table": {
+        "products": 256,
+        "additions": 255,
+        "qae": [
+          {
+            "width": 20,
+            "shots": 7,
+            "cold_table_s": 0.0075275369999872055,
+            "cold_compile_s": 0.3046789010001021,
+            "initial_preparations_cx": 3521,
+            "controlled_iterations_cx": 20791379,
+            "fourier_readout_cx": 875,
+            "total_cx": 20795775
+          },
+          {
+            "width": 21,
+            "shots": 7,
+            "cold_table_s": 0.0075275369999872055,
+            "cold_compile_s": 0.23631730900012826,
+            "initial_preparations_cx": 3521,
+            "controlled_iterations_cx": 16378047,
+            "fourier_readout_cx": 875,
+            "total_cx": 16382443
+          }
+        ]
+      },
+      "coherent_from_table": {
+        "load_cx": 503,
+        "delivery_cx": 0,
+        "requires_quantum_operations": true,
+        "admissible_classical_only": false
+      },
+      "coherent_from_same_live_wires": {
+        "delivery_cx": 0,
+        "prior_load_charged": true
+      }
+    }
+  },
+  "verdicts": {
+    "published_seconds": {
+      "lower": null,
+      "upper": null,
+      "verdict": "declared_scenario_only",
+      "scope": "declared_subset"
+    },
+    "arbitrary_labels_query_class": {
+      "lower": 78.34615384615384,
+      "upper": null,
+      "verdict": "quantum_certified",
+      "scope": "complete_under_declared_model"
+    },
+    "affine_query_witness": {
+      "lower": null,
+      "upper": 1.1538461538461537,
+      "verdict": "inconclusive",
+      "scope": "declared_subset"
+    },
+    "affine_iid_serial_ms": {
+      "lower": null,
+      "upper": 0.02013888,
+      "verdict": "classical_certified",
+      "scope": "declared_subset"
+    }
+  },
+  "relation": "incomparable",
+  "best": {
+    "19": {
+      "witness": null,
+      "depth": null
+    },
+    "20": {
+      "witness": "20",
+      "depth": 2751671.0
+    },
+    "21": {
+      "witness": "21",
+      "depth": 2327942.0
+    }
+  }
+}

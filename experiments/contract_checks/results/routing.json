@@ -1,0 +1,791 @@
+{
+  "target": "fake_brisbane",
+  "as_of": "2024-02-28T10:39:17-05:00",
+  "runtime": "0.37.0",
+  "qiskit": "1.4.6",
+  "dt_s": 5e-10,
+  "seed": 173,
+  "nominal_ecr_ns": [
+    660.0,
+    660.0,
+    1100.0
+  ],
+  "edges": 144,
+  "model": "ASAP dependencies, nominal durations, no reset, delay or control overhead",
+  "schedules": [
+    {
+      "width": 20,
+      "physical_line": [
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        14,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "blocks_sha256": "4f7db55415bcec1f0b82247c1c2b05cc814ea64130fe4a3dce81a61acacef673",
+      "schedule_sha256": "9e43d4bd61cea01ed0ba4f6eb014cfe6922a19f60f1c8c1c80e433375f17d067",
+      "blocks": [
+        {
+          "block": 0,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "repeats": 1,
+          "forward_swaps": 474,
+          "native_counts": {
+            "rz": 19264,
+            "sx": 10653,
+            "ecr": 3347,
+            "x": 507
+          },
+          "finish_ticks": 4101840
+        },
+        {
+          "block": 2,
+          "qubits": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "repeats": 1,
+          "forward_swaps": 0,
+          "native_counts": {
+            "rz": 22,
+            "sx": 11
+          },
+          "finish_ticks": 4101840
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "repeats": 1,
+          "forward_swaps": 1434,
+          "native_counts": {
+            "rz": 59442,
+            "sx": 32358,
+            "ecr": 10055,
+            "x": 1459
+          },
+          "finish_ticks": 15275880
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ],
+          "repeats": 2,
+          "forward_swaps": 1527,
+          "native_counts": {
+            "rz": 60368,
+            "sx": 33100,
+            "ecr": 10613,
+            "x": 1459
+          },
+          "finish_ticks": 39024960
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            11
+          ],
+          "repeats": 4,
+          "forward_swaps": 1504,
+          "native_counts": {
+            "rz": 61054,
+            "sx": 33374,
+            "ecr": 10475,
+            "x": 1459
+          },
+          "finish_ticks": 84952560
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            12
+          ],
+          "repeats": 8,
+          "forward_swaps": 1507,
+          "native_counts": {
+            "rz": 60552,
+            "sx": 33132,
+            "ecr": 10493,
+            "x": 1459
+          },
+          "finish_ticks": 178245360
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            13
+          ],
+          "repeats": 16,
+          "forward_swaps": 1435,
+          "native_counts": {
+            "rz": 57512,
+            "sx": 31396,
+            "ecr": 10061,
+            "x": 1459
+          },
+          "finish_ticks": 356377200
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            14
+          ],
+          "repeats": 32,
+          "forward_swaps": 1536,
+          "native_counts": {
+            "rz": 62270,
+            "sx": 34078,
+            "ecr": 10667,
+            "x": 1459
+          },
+          "finish_ticks": 730719600
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            15
+          ],
+          "repeats": 64,
+          "forward_swaps": 1537,
+          "native_counts": {
+            "rz": 61348,
+            "sx": 33620,
+            "ecr": 10673,
+            "x": 1459
+          },
+          "finish_ticks": 1472684400
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            16
+          ],
+          "repeats": 128,
+          "forward_swaps": 1490,
+          "native_counts": {
+            "rz": 59538,
+            "sx": 32574,
+            "ecr": 10391,
+            "x": 1459
+          },
+          "finish_ticks": 2945462640
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            17
+          ],
+          "repeats": 256,
+          "forward_swaps": 1545,
+          "native_counts": {
+            "rz": 61684,
+            "sx": 33812,
+            "ecr": 10721,
+            "x": 1459
+          },
+          "finish_ticks": 5964808560
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            18
+          ],
+          "repeats": 512,
+          "forward_swaps": 1539,
+          "native_counts": {
+            "rz": 61408,
+            "sx": 33656,
+            "ecr": 10685,
+            "x": 1459
+          },
+          "finish_ticks": 12006510960
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19
+          ],
+          "repeats": 1024,
+          "forward_swaps": 1546,
+          "native_counts": {
+            "rz": 61146,
+            "sx": 33546,
+            "ecr": 10727,
+            "x": 1459
+          },
+          "finish_ticks": 23888761200
+        },
+        {
+          "block": 3,
+          "qubits": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "classical_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "repeats": 1,
+          "forward_swaps": 124,
+          "native_counts": {
+            "rz": 3136,
+            "sx": 1484,
+            "ecr": 497,
+            "x": 125,
+            "measure": 11
+          },
+          "finish_ticks": 23889098000
+        }
+      ],
+      "ecr_per_shot": 21876153,
+      "modeled_seconds_per_shot": 11.944549,
+      "shots": 7
+    },
+    {
+      "width": 21,
+      "physical_line": [
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        14,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "blocks_sha256": "26db8f6862f78942f550773177e5eeabb315220b031b6f5c60dc32d82c4d3e42",
+      "schedule_sha256": "003a31e760d841fb95ea95e773f5276d2de21940f90cdd6e5b94af3d0c154db9",
+      "blocks": [
+        {
+          "block": 0,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "repeats": 1,
+          "forward_swaps": 474,
+          "native_counts": {
+            "rz": 19264,
+            "sx": 10653,
+            "ecr": 3347,
+            "x": 507
+          },
+          "finish_ticks": 4101840
+        },
+        {
+          "block": 2,
+          "qubits": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "repeats": 1,
+          "forward_swaps": 0,
+          "native_counts": {
+            "rz": 22,
+            "sx": 11
+          },
+          "finish_ticks": 4101840
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            9
+          ],
+          "repeats": 1,
+          "forward_swaps": 1274,
+          "native_counts": {
+            "rz": 49643,
+            "sx": 27575,
+            "ecr": 8787,
+            "x": 1151
+          },
+          "finish_ticks": 14139600
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            11,
+            9
+          ],
+          "repeats": 2,
+          "forward_swaps": 1240,
+          "native_counts": {
+            "rz": 49663,
+            "sx": 27483,
+            "ecr": 8583,
+            "x": 1151
+          },
+          "finish_ticks": 33454920
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            12,
+            9
+          ],
+          "repeats": 4,
+          "forward_swaps": 1218,
+          "native_counts": {
+            "rz": 49491,
+            "sx": 27331,
+            "ecr": 8451,
+            "x": 1151
+          },
+          "finish_ticks": 71663760
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            13,
+            9
+          ],
+          "repeats": 8,
+          "forward_swaps": 1257,
+          "native_counts": {
+            "rz": 50821,
+            "sx": 28113,
+            "ecr": 8685,
+            "x": 1151
+          },
+          "finish_ticks": 151617360
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            14,
+            9
+          ],
+          "repeats": 16,
+          "forward_swaps": 1239,
+          "native_counts": {
+            "rz": 48577,
+            "sx": 26937,
+            "ecr": 8577,
+            "x": 1151
+          },
+          "finish_ticks": 307808520
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            15,
+            9
+          ],
+          "repeats": 32,
+          "forward_swaps": 1256,
+          "native_counts": {
+            "rz": 49591,
+            "sx": 27495,
+            "ecr": 8679,
+            "x": 1151
+          },
+          "finish_ticks": 623126280
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            16,
+            9
+          ],
+          "repeats": 64,
+          "forward_swaps": 1246,
+          "native_counts": {
+            "rz": 49683,
+            "sx": 27511,
+            "ecr": 8619,
+            "x": 1151
+          },
+          "finish_ticks": 1246604040
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            17,
+            9
+          ],
+          "repeats": 128,
+          "forward_swaps": 1265,
+          "native_counts": {
+            "rz": 50453,
+            "sx": 27953,
+            "ecr": 8733,
+            "x": 1151
+          },
+          "finish_ticks": 2503727880
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            18,
+            9
+          ],
+          "repeats": 256,
+          "forward_swaps": 1282,
+          "native_counts": {
+            "rz": 52083,
+            "sx": 28819,
+            "ecr": 8835,
+            "x": 1151
+          },
+          "finish_ticks": 5072104200
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            9
+          ],
+          "repeats": 512,
+          "forward_swaps": 1279,
+          "native_counts": {
+            "rz": 50065,
+            "sx": 27801,
+            "ecr": 8817,
+            "x": 1151
+          },
+          "finish_ticks": 10172668680
+        },
+        {
+          "block": 1,
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            20,
+            9
+          ],
+          "repeats": 1024,
+          "forward_swaps": 1298,
+          "native_counts": {
+            "rz": 49995,
+            "sx": 27823,
+            "ecr": 8931,
+            "x": 1151
+          },
+          "finish_ticks": 20434746120
+        },
+        {
+          "block": 3,
+          "qubits": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "classical_bits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "repeats": 1,
+          "forward_swaps": 124,
+          "native_counts": {
+            "rz": 3200,
+            "sx": 1516,
+            "ecr": 497,
+            "x": 125,
+            "measure": 11
+          },
+          "finish_ticks": 20435058320
+        }
+      ],
+      "ecr_per_shot": 18138889,
+      "modeled_seconds_per_shot": 10.21752916,
+      "shots": 7
+    }
+  ]
+}

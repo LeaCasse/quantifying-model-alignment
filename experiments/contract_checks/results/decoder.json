@@ -1,0 +1,42 @@
+{
+  "9": {
+    "strict": 4582,
+    "soft": 6183,
+    "minimum": 213,
+    "total": 7680,
+    "pass_count": 1,
+    "threshold": 503,
+    "fail_count": 10,
+    "fail_threshold": 466
+  },
+  "27": {
+    "strict": 2823,
+    "soft": 7577,
+    "minimum": 457,
+    "total": 7680,
+    "pass_count": 13,
+    "threshold": 503,
+    "fail_count": 1,
+    "fail_threshold": 466
+  },
+  "81": {
+    "strict": 1668,
+    "soft": 7679,
+    "minimum": 511,
+    "total": 7680,
+    "pass_count": 15,
+    "threshold": 503,
+    "fail_count": 0,
+    "fail_threshold": 466
+  },
+  "243": {
+    "strict": 676,
+    "soft": 7680,
+    "minimum": 512,
+    "total": 7680,
+    "pass_count": 15,
+    "threshold": 503,
+    "fail_count": 0,
+    "fail_threshold": 466
+  }
+}

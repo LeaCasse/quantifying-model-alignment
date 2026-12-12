@@ -95,7 +95,7 @@ def render_workflow_figure(project: ProjectPaths, destination: Path | None = Non
             _arrow(axis, (x + width, 0.75), (xs[i + 1], 0.75), color=QMA_ACCENT)
 
     axis.plot([0.02, 0.98], [0.57, 0.57], color=QMA_MUTED, linewidth=0.9, linestyle=(0, (2, 3)))
-    axis.text(0.02, 0.535, "Failure modes and calibrated cases", fontsize=9.8, fontweight="bold")
+    axis.text(0.02, 0.535, "What changes the comparison?", fontsize=9.8, fontweight="bold")
 
     case_boxes = (
         (
@@ -112,7 +112,7 @@ def render_workflow_figure(project: ProjectPaths, destination: Path | None = Non
             0.31,
             0.27,
             0.15,
-            "Output / utility\nHHL tasks; QRU coherent repair",
+            "Output / utility\nHHL outputs and QRU control",
             QMA_LIGHT,
             QMA_ACCENT,
         ),
@@ -121,7 +121,7 @@ def render_workflow_figure(project: ProjectPaths, destination: Path | None = Non
             0.31,
             0.27,
             0.15,
-            "Access / resources\nRecommendation: matched S/Q",
+            "Access / resources\nRecommendation: shared access",
             QMA_NA,
             QMA_MUTED,
         ),
@@ -130,7 +130,12 @@ def render_workflow_figure(project: ProjectPaths, destination: Path | None = Non
         _box(axis, x, y, width, height, text, face=face, edge=edge, fontsize=8.5)
 
     axis.text(
-        0.365, 0.235, "constructive closure", fontsize=7.5, fontweight="bold", color=QMA_ACCENT
+        0.365,
+        0.235,
+        "Example of a coherent output",
+        fontsize=7.5,
+        fontweight="bold",
+        color=QMA_ACCENT,
     )
     _box(
         axis,
@@ -138,7 +143,7 @@ def render_workflow_figure(project: ProjectPaths, destination: Path | None = Non
         0.09,
         0.145,
         0.105,
-        "measured scalar\n(output mismatch)",
+        "score needed\ninside a circuit",
         face=QMA_NA,
         edge=QMA_MUTED,
         fontsize=7.7,
@@ -162,7 +167,7 @@ def render_workflow_figure(project: ProjectPaths, destination: Path | None = Non
         0.09,
         0.18,
         0.105,
-        "reusable downstream\nquantum control",
+        "coherent control\nof a later gate",
         face=QMA_LIGHT,
         edge=QMA_ACCENT,
         fontsize=7.7,

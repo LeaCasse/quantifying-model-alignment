@@ -1,0 +1,125 @@
+{
+  "sensitivity": {
+    "record": {
+      "series": "OsakaSimple",
+      "bits": 12,
+      "run": 3,
+      "period": 1,
+      "shots": 8192,
+      "violations": 80,
+      "rival": 2048,
+      "rival_violations": 27,
+      "win": 27,
+      "loss": 80,
+      "margin": -53,
+      "failure_upper_9": 1,
+      "failure_upper_27": 1,
+      "hits_27": 67,
+      "ties_27": 740,
+      "failure_upper_81": 1,
+      "hits_81": 121,
+      "ties_81": 448,
+      "failure_upper_243": 1,
+      "hits_243": 112,
+      "ties_243": 181,
+      "failure_upper_729": 1
+    },
+    "nominal_contrasts": 97992,
+    "raw_p": 1.4386873144539542e-07,
+    "adjusted_p": 0.014097984731797188,
+    "skipped": [
+      "IBMOsakaPostUpdate/n9i2.txt",
+      "IBMOsakaPostUpdate/n10i2.txt"
+    ]
+  },
+  "seed": 21071,
+  "replays": 1024,
+  "source": "c3af1901916f8b29dfaa4605b34176ed7f7daabf",
+  "stats": {
+    "BrisbaneSimple": {
+      "files": 33,
+      "wins": 32,
+      "impossible": 1,
+      "enough": {
+        "9": 3,
+        "27": 24,
+        "81": 32,
+        "243": 32,
+        "729": 32
+      },
+      "replay_hits": {
+        "27": 32485,
+        "81": 32773,
+        "243": 32773
+      }
+    },
+    "KyotoSimple": {
+      "files": 33,
+      "wins": 33,
+      "impossible": 0,
+      "enough": {
+        "9": 2,
+        "27": 22,
+        "81": 32,
+        "243": 33,
+        "729": 33
+      },
+      "replay_hits": {
+        "27": 31721,
+        "81": 33633,
+        "243": 33792
+      }
+    },
+    "OsakaSimple": {
+      "files": 33,
+      "wins": 32,
+      "impossible": 1,
+      "enough": {
+        "9": 3,
+        "27": 32,
+        "81": 32,
+        "243": 32,
+        "729": 32
+      },
+      "replay_hits": {
+        "27": 32831,
+        "81": 32889,
+        "243": 32880
+      }
+    },
+    "OsakaPostUpdate": {
+      "files": 31,
+      "wins": 10,
+      "impossible": 21,
+      "enough": {
+        "9": 0,
+        "27": 4,
+        "81": 9,
+        "243": 9,
+        "729": 9
+      },
+      "replay_hits": {
+        "27": 8952,
+        "81": 9432,
+        "243": 9592
+      }
+    },
+    "simple": {
+      "files": 99,
+      "wins": 97,
+      "impossible": 2,
+      "enough": {
+        "9": 8,
+        "27": 78,
+        "81": 96,
+        "243": 97,
+        "729": 97
+      },
+      "replay_hits": {
+        "27": 97037,
+        "81": 99295,
+        "243": 99445
+      }
+    }
+  }
+}

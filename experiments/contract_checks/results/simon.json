@@ -1,0 +1,69 @@
+{
+  "seed": 157,
+  "n": 29,
+  "w": 7,
+  "python": "3.13.5",
+  "versions": {
+    "qiskit": "1.4.6",
+    "qiskit-aer": "0.17.2",
+    "qiskit-ibm-runtime": "0.37.0"
+  },
+  "cpu_name": "AMD EPYC 9V45 96-Core Processor",
+  "bounds": {
+    "periods": 2182395,
+    "classical_floor": 2037,
+    "ideal_shots": 26,
+    "failure_upper": 0.03252020478248596
+  },
+  "cpu": {
+    "trials": 31,
+    "order": 21,
+    "iid_coverage": 0.9646222270093858,
+    "split": {
+      "calls": 26291,
+      "median_ms": 55.866195,
+      "iid_median_upper_ms": 57.200246
+    },
+    "affine": {
+      "calls": 30,
+      "median_ms": 0.12174199999999999,
+      "iid_median_upper_ms": 0.125868
+    }
+  },
+  "ideal": {
+    "success": 3835,
+    "groups": 3968,
+    "abstain": 133,
+    "wrong": 0
+  },
+  "timing": {
+    "first_secret": 639265,
+    "ecr": 2539,
+    "model_one_shot_us": 367.72,
+    "default_gap_us": 250.0,
+    "serial_gap_only_ms": 6.25,
+    "model_with_gaps_ms": 15.81072,
+    "ratio_upper_iid": 0.02013888
+  },
+  "mini": {
+    "n": 5,
+    "w": 2,
+    "period": 5,
+    "k": 9,
+    "ecr": 36,
+    "ideal": {
+      "groups": 512,
+      "success": 503,
+      "abstain": 9,
+      "wrong": 0,
+      "odd": 0
+    },
+    "snapshot": {
+      "groups": 512,
+      "success": 130,
+      "abstain": 375,
+      "wrong": 7,
+      "odd": 596
+    }
+  }
+}
